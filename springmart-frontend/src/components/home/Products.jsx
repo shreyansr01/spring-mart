@@ -1,45 +1,37 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 import { FiX } from "react-icons/fi";
+import CatalogEmptyState from "../../features/products/components/CatalogEmptyState";
+import CategoryFilters from "../../features/products/components/CategoryFilters";
 import ProductCard from "../../features/products/components/ProductCard";
 import SkeletonCard from "../../features/products/components/SkeletonCard";
+import { useCategoryFilter } from "../../features/products/hooks/useCategoryFilter";
 import LoadingMessage from "../../shared/components/LoadingMessage";
+import { ErrorState } from "../../shared/components/UIStates";
 import styles from "../../styles/components/home/Products.module.scss";
 
-const Products = React.forwardRef(({ 
-  products, 
-  searchQuery = "", 
-  onClearSearch, 
-  resetToken = 0, 
-  loading, 
-  error, 
-  imageVersion, 
-  onProductDelete, 
-  onRetry 
+const Products = React.forwardRef(({
+  products,
+  searchQuery = "",
+  onClearSearch,
+  resetToken = 0,
+  loading,
+  error,
+  imageVersion,
+  onProductDelete,
+  onRetry
 }, ref) => {
-  const [selectedCategory, setSelectedCategory] = useState("All");
+  const {
+    categories,
+    selectedCategory,
+    setSelectedCategory,
+    filteredProducts,
+  } = useCategoryFilter(products, resetToken);
 
-  // Reset selected category to "All" whenever the app state is reset (e.g. clicking logo)
-  useEffect(() => {
-    setSelectedCategory("All");
-  }, [resetToken]);
-
-  // If a search query is active and "All" is selected, omit any categories that contain no matching items
-  const categories = useMemo(() => {
-    if (!products || products.length === 0) return ["All"];
-    const unique = Array.from(new Set(products.map(p => p.category).filter(Boolean)));
-    return ["All", ...unique];
-  }, [products]);
-
-  // Filter products by the currently selected category
-  const filteredProducts = useMemo(() => {
-    if (selectedCategory === "All") return products;
-    return products.filter(p => p.category?.toLowerCase() === selectedCategory.toLowerCase());
-  }, [products, selectedCategory]);
+  const hasSearchQuery = Boolean(searchQuery.trim());
 
   return (
     <section ref={ref} className={styles.productsSection}>
-      {/* Active Search Banner - only shown when searching */}
-      {Boolean(searchQuery.trim()) && !loading && !error && filteredProducts.length > 0 && (
+      {hasSearchQuery && !loading && !error && filteredProducts.length > 0 && (
         <div className={styles.activeSearchBar}>
           <div className={styles.activeSearchText}>
             <span>Showing results for <strong>"{searchQuery}"</strong></span>
@@ -52,16 +44,16 @@ const Products = React.forwardRef(({
           </div>
           <div className={styles.activeSearchActions}>
             {selectedCategory !== "All" && products.length > filteredProducts.length && (
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className={styles.secondaryActionBtn}
                 onClick={() => setSelectedCategory("All")}
               >
                 View all categories ({products.length})
               </button>
             )}
-            <button 
-              type="button" 
+            <button
+              type="button"
               className={styles.clearSearchBtn}
               onClick={onClearSearch}
               title="Clear search"
@@ -72,25 +64,13 @@ const Products = React.forwardRef(({
         </div>
       )}
 
-      {/* Category filters only appear upon active search on the Home page */}
-      {Boolean(searchQuery.trim()) && !loading && !error && categories.length > 1 && (
-        <div className={styles.categoryFilters} role="tablist" aria-label="Filter search results by category">
-          {categories.map((category) => {
-            const isActive = selectedCategory.toLowerCase() === category.toLowerCase();
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`${styles.filterPill} ${isActive ? styles.activePill : ""}`}
-                onClick={() => setSelectedCategory(category)}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+      {hasSearchQuery && !loading && !error && (
+        <CategoryFilters
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          ariaLabel="Filter search results by category"
+        />
       )}
 
       <div className={styles.productGrid}>
@@ -98,10 +78,9 @@ const Products = React.forwardRef(({
           <>
             <div className={styles.loadingWrapper}>
               <div className={styles.loadingContainer}>
-                <LoadingMessage 
-                  message={searchQuery ? `Searching for "${searchQuery}"...` : "Connecting to server..."} 
+                <LoadingMessage
+                  message={searchQuery ? `Searching for "${searchQuery}"...` : "Connecting to server..."}
                   subtitle={searchQuery ? "Looking for matching products..." : "The free server sleeps when idle. Please allow 1–2 minutes—it loads automatically."}
-                  onRetry={onRetry}
                 />
               </div>
             </div>
@@ -110,76 +89,26 @@ const Products = React.forwardRef(({
             ))}
           </>
         ) : error ? (
-          <div className={styles.errorState}>
-            <p>Could not load products. Please try again.</p>
-            {onRetry && (
-              <button className={styles.retryButton} onClick={onRetry}>
-                Retry
-              </button>
-            )}
-          </div>
+          <ErrorState
+            fullWidth
+            title="Could not load products"
+            description="Could not load products. Please try again."
+            onRetry={onRetry}
+          />
         ) : filteredProducts.length === 0 ? (
-          <div className={styles.emptyState}>
-            {searchQuery ? (
-              products.length > 0 ? (
-                <>
-                  <h3>No results for "{searchQuery}" in {selectedCategory}</h3>
-                  <p>Found {products.length} match{products.length === 1 ? "" : "es"} in other categories.</p>
-                  <div className={styles.emptyStateActions}>
-                    <button 
-                      type="button" 
-                      className={styles.primaryActionBtn} 
-                      onClick={() => setSelectedCategory("All")}
-                    >
-                      View all categories ({products.length})
-                    </button>
-                    <button 
-                      type="button" 
-                      className={styles.outlineActionBtn} 
-                      onClick={onClearSearch}
-                    >
-                      Clear search
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h3>No products found</h3>
-                  <p>Nothing matched "{searchQuery}". Try another search term.</p>
-                  <div className={styles.emptyStateActions}>
-                    <button 
-                      type="button" 
-                      className={styles.primaryActionBtn} 
-                      onClick={onClearSearch}
-                    >
-                      Clear search
-                    </button>
-                  </div>
-                </>
-              )
-            ) : (
-              <>
-                <h3>No products in {selectedCategory}</h3>
-                <p>Nothing has been added to this category yet.</p>
-                {selectedCategory !== "All" && (
-                  <div className={styles.emptyStateActions}>
-                    <button 
-                      type="button" 
-                      className={styles.primaryActionBtn} 
-                      onClick={() => setSelectedCategory("All")}
-                    >
-                      Show all categories
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
+          <CatalogEmptyState
+            fullWidth
+            searchQuery={searchQuery}
+            selectedCategory={selectedCategory}
+            totalProductsCount={products.length}
+            onSelectAllCategories={() => setSelectedCategory("All")}
+            onClearSearch={onClearSearch}
+          />
         ) : (
-          filteredProducts.map(product => (
-            <ProductCard 
-              key={product.id} 
-              product={product} 
+          filteredProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
               imageVersion={imageVersion}
               onProductDelete={onProductDelete}
             />

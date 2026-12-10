@@ -1,111 +1,112 @@
 package com.backend.springmart.service;
 
+import com.backend.springmart.dto.ProductImageData;
+import com.backend.springmart.dto.ProductRequest;
+import com.backend.springmart.dto.ProductResponse;
+import com.backend.springmart.exception.ResourceNotFoundException;
 import com.backend.springmart.model.Product;
 import com.backend.springmart.repository.ProductRepository;
-import jakarta.validation.Valid;
-import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @Service
-public class ProductService
-{
+public class ProductService {
     private final ProductRepository repo;
 
-    public ProductService(ProductRepository repo)
-    {
+    public ProductService(ProductRepository repo) {
         this.repo = repo;
     }
 
-    public List<Product> getAllProducts()
-    {
-        return repo.findAll();
+    public List<ProductResponse> getAllProducts() {
+        return repo.findAllProjected();
     }
 
-    public Page<Product> getAllProducts(Pageable pageable)
-    {
-        return repo.findAll(pageable);
+    public Page<ProductResponse> getAllProducts(Pageable pageable) {
+        return repo.findAllProjected(pageable);
     }
 
-    public Product getProductById(int productId)
-    {
-        return repo.findById(productId).orElse(null);
+    public ProductResponse getProductById(int productId) {
+        return repo.findProjectedById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
     }
 
-    public List<Product> searchProducts(String keyword)
-    {
-        if (keyword == null || keyword.isBlank())
-        {
+    public ProductImageData getProductImage(int productId) {
+        return repo.findImageById(productId)
+                .filter(img -> img.imageData() != null && img.imageData().length > 0)
+                .orElseThrow(() -> new ResourceNotFoundException("Product image not found"));
+    }
+
+    public List<ProductResponse> searchProducts(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
             return getAllProducts();
         }
         return repo.searchProducts(keyword.trim());
     }
 
-    public Product addOrUpdateProduct(@Valid Product product, MultipartFile imageFile)
-    {
-        Product existing = (product.getId() != 0) ? repo.findById(product.getId()).orElse(null) : null;
-        if (product.getId() != 0 && existing == null)
-        {
-            throw new RuntimeException("Product not found");
-        }
-
-        try
-        {
-            updateImageFields(product, imageFile, existing);
-
-            if (existing != null)
-            {
-                updateMissingFields(product, existing);
-            }
-            return repo.save(product);
-        }
-        catch (Exception e)
-        {
-            throw new RuntimeException("Failed to process product: " + e.getMessage(), e);
-        }
+    public ProductResponse createProduct(ProductRequest request, MultipartFile imageFile) {
+        Product product = new Product();
+        applyRequest(product, request, false);
+        applyImage(product, imageFile);
+        return ProductResponse.from(repo.save(product));
     }
 
-    public void deleteProduct(int productId)
-    {
+    public ProductResponse updateProduct(int productId, ProductRequest request, MultipartFile imageFile) {
+        Product existing = repo.findById(productId)
+                .orElseThrow(() -> new ResourceNotFoundException("Product not found"));
+        applyRequest(existing, request, true);
+        applyImage(existing, imageFile);
+        return ProductResponse.from(repo.save(existing));
+    }
+
+    public void deleteProduct(int productId) {
+        if (!repo.existsById(productId)) {
+            throw new ResourceNotFoundException("Product not found");
+        }
         repo.deleteById(productId);
     }
 
-    private void updateImageFields(Product product, MultipartFile imageFile, Product existing) throws Exception
-    {
-        if (imageFile != null && !imageFile.isEmpty())
-        {
-            product.setImageName(imageFile.getOriginalFilename());
-            product.setImageType(imageFile.getContentType());
-            product.setImageData(imageFile.getBytes());
+    private void applyRequest(Product target, ProductRequest request, boolean preserveNulls) {
+        if (!preserveNulls || request.getName() != null) {
+            target.setName(request.getName());
         }
-        else if (existing != null)
-        {
-            product.setImageName(existing.getImageName());
-            product.setImageType(existing.getImageType());
-            product.setImageData(existing.getImageData());
+        if (!preserveNulls || request.getPrice() != null) {
+            target.setPrice(request.getPrice());
+        }
+        if (!preserveNulls || request.getDescription() != null) {
+            target.setDescription(request.getDescription());
+        }
+        if (!preserveNulls || request.getCategory() != null) {
+            target.setCategory(request.getCategory());
+        }
+        if (!preserveNulls || request.getQuantity() != null) {
+            target.setQuantity(request.getQuantity());
+        }
+        if (!preserveNulls || request.getBrand() != null) {
+            target.setBrand(request.getBrand());
+        }
+        if (!preserveNulls || request.getInStock() != null) {
+            target.setInStock(request.getInStock());
+        }
+        if (!preserveNulls || request.getReleaseDate() != null) {
+            target.setReleaseDate(request.getReleaseDate());
         }
     }
 
-    private void updateMissingFields(Product product, Product existing)
-    {
-        if (product.getName() == null)
-            product.setName(existing.getName());
-        if (product.getPrice() == null)
-            product.setPrice(existing.getPrice());
-        if (product.getDescription() == null)
-            product.setDescription(existing.getDescription());
-        if (product.getCategory() == null)
-            product.setCategory(existing.getCategory());
-        if (product.getQuantity() == null)
-            product.setQuantity(existing.getQuantity());
-        if (product.getBrand() == null)
-            product.setBrand(existing.getBrand());
-        if (product.getInStock() == null)
-            product.setInStock(existing.getInStock());
-        if (product.getReleaseDate() == null)
-            product.setReleaseDate(existing.getReleaseDate());
+    private void applyImage(Product target, MultipartFile imageFile) {
+        if (imageFile == null || imageFile.isEmpty()) {
+            return;
+        }
+        try {
+            target.setImageName(imageFile.getOriginalFilename());
+            target.setImageType(imageFile.getContentType());
+            target.setImageData(imageFile.getBytes());
+        } catch (IOException e) {
+            throw new IllegalArgumentException("Failed to read uploaded image file", e);
+        }
     }
 }

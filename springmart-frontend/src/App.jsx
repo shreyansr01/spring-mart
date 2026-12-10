@@ -6,7 +6,6 @@ import Footer from "./components/Footer";
 import NotFound from "./pages/NotFound";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import "./styles/components/Toast.module.scss";
 
 const AddProduct = lazy(() => import("./features/products/pages/AddProduct"));
 const EditProduct = lazy(() => import("./features/products/pages/EditProduct"));

@@ -1,21 +1,18 @@
 # SpringMart Frontend
 
-Frontend for the SpringMart showcase project.
+React 19 storefront for SpringMart built with React Router and Sass Modules.
 
 ## Scripts
 
-- `npm start`: run the frontend locally.
-- `npm test -- --watchAll=false`: run the current unit tests once.
-- `npm run build`: create a production build.
+- `npm start`: run locally at `http://localhost:3000`
+- `npm test -- --watchAll=false`: run unit tests once
+- `npm run lint`: run ESLint on `src/`
+- `npm run build`: create a production bundle
 
 ## Structure
 
-- `src/features/products`: product pages, API helpers, and shared product form logic.
-- `src/shared`: shared UI components and toast helpers.
-- `src/components/home`: landing page sections.
-- `src/pages`: shared top-level pages such as Home and NotFound.
-
-## Notes
-
-- Styling is handled with Sass modules plus shared global Sass.
-- Backend integration is unchanged and still targets the existing Spring Boot API.
+- `src/features/products/`: product pages (`ProductList`, `AddProduct`, `EditProduct`), API client, shared hooks (`useProductForm`, `useCategoryFilter`), and product components (`ProductCard`, `ProductForm`, `CategoryFilters`, `CatalogEmptyState`).
+- `src/shared/`: shared UI (`ConfirmationModal`, `LoadingMessage`, `SearchBar`, `UIStates`) and toast helpers.
+- `src/components/`: layout and landing sections (`Navbar`, `Footer`, `home/Hero`, `home/Products`).
+- `src/pages/`: top-level pages (`Home`, `NotFound`).
+- `src/styles/`: Sass tokens (`variables.scss`, `mixins.scss`), global styles, and CSS modules.

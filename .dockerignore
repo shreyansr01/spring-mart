@@ -1,0 +1,27 @@
+# Version control & IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+
+# Frontend & docs (not needed for backend Docker image)
+springmart-frontend/
+public/
+package.json
+netlify.toml
+render.yaml
+*.md
+*.log
+
+# Backend build & runtime data
+springmart-backend/target/
+springmart-backend/data/
+data/
+*.mv.db
+*.trace.db
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore

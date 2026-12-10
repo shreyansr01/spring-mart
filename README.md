@@ -1,50 +1,46 @@
 # SpringMart
 
-> Full-stack product catalog built with Spring Boot and React. Features product management, multi-field search, pagination, and direct image streaming.
+> Full-stack product catalog built with Spring Boot and React. Features CRUD management, multi-field search, pagination, and cached image streaming.
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-springmart.netlify.app-00ad9f?style=flat-square)](https://springmart.netlify.app/)
 
 ---
 
-### Home
-![Home Page](public/home_page.png)
+### Screenshots
 
-### Products
-![Product Catalog](public/product_page.png)
-
-### Add Product
-![Add Product](public/add_page.png)
+| Home | Products | Add Product |
+| :---: | :---: | :---: |
+| ![Home Page](public/home_page.png) | ![Product Catalog](public/product_page.png) | ![Add Product](public/add_page.png) |
 
 ---
 
 ## Features
 
-- **Product Management**: Add, edit, and delete items with validation and image preservation.
-- **Multi-Field Search**: Fast search across name, description, category, and brand.
-- **Image Streaming**: Raw image byte streaming directly from the database.
-- **Pagination**: Server-side and client-side page navigation.
-- **Auto-Seeding**: Loads sample products automatically on startup.
+- **Product Management**: Add, edit, and delete products with client/server validation and image preservation.
+- **Multi-Field Search**: Case-insensitive search across name, description, category, and brand.
+- **On-Demand Image Streaming**: Stores images in H2 and streams bytes only from `/api/products/image/{id}` with cache headers, keeping list and search payloads lightweight.
+- **Pagination & Filtering**: Server-side pagination (`page`, `size`) and client-side category filtering.
+- **Auto-Seeding**: Seeds 9 sample products on first boot and skips loading image blobs on synced restarts.
 
 ---
 
 ## Tech Stack
 
-- **Backend**: Java 21, Spring Boot 3, Spring Data JPA, H2 Database (file-based persistence), Maven
-- **Frontend**: React 19, Sass, React Router
-- **Deployment**: Docker, Netlify, Render
+- **Backend**: Java 21, Spring Boot 3, Spring Data JPA, H2 (file-based), Maven (`springmart-backend/`)
+- **Frontend**: React 19, React Router 7, Sass Modules (`springmart-frontend/`)
+- **Deployment**: Docker (root `Dockerfile`), Render, Netlify
 
 ---
 
 ## Architecture
 
 ```text
-HTTP Request ──> ProductController ──> ProductService ──> ProductRepository ──> H2 Database
+React UI ──> ProductController ──> ProductService ──> ProductRepository ──> H2 Database
 ```
 
-- **Controller**: Handles HTTP endpoints, CORS, and multipart requests.
-- **Service**: Handles business logic, updates, and image processing.
-- **Repository**: Executes custom JPQL search queries.
-- **Database**: File-based H2 database storing product details and image bytes.
+- **Controller** (`ProductController`): REST endpoints, `@Valid` DTO validation, image streaming (`Cache-Control`), and global exception mapping.
+- **Service** (`ProductService`): DTO mapping, partial updates, image preservation, and 404/400 checks.
+- **Repository** (`ProductRepository`): Constructor projections (`ProductResponse`, `ProductImageData`) so binary image bytes are never fetched for catalog lists or search.
 
 ---
 
@@ -52,10 +48,10 @@ HTTP Request ──> ProductController ──> ProductService ──> ProductRep
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/products` | Paginated product list (`page`, `size`) |
-| `GET` | `/api/products/{id}` | Get product details by ID |
+| `GET` | `/api/products` | Paginated products (`page`, `size`) |
+| `GET` | `/api/products/{id}` | Product details by ID |
 | `GET` | `/api/products/search` | Search products by `keyword` |
-| `GET` | `/api/products/image/{id}` | Stream raw image bytes |
+| `GET` | `/api/products/image/{id}` | Stream product image bytes |
 | `POST` | `/api/products` | Create product (`multipart/form-data`) |
 | `PUT` | `/api/products/{id}` | Update product (`multipart/form-data`) |
 | `DELETE` | `/api/products/{id}` | Delete product by ID |
@@ -64,12 +60,9 @@ HTTP Request ──> ProductController ──> ProductService ──> ProductRep
 
 ## Getting Started
 
-### Prerequisites
-- Java 21+
-- Node.js 20+
-- Docker (optional)
+**Prerequisites:** Java 21+, Node.js 20+, or Docker.
 
-### Option 1: Docker (Fastest)
+### Option 1: Docker (Backend)
 
 ```bash
 docker compose up --build
@@ -77,21 +70,18 @@ docker compose up --build
 
 ### Option 2: Local Setup
 
-**Backend**
+**Backend** (`http://localhost:8080`, H2 Console at `/h2-console`):
 ```bash
 cd springmart-backend
-./mvnw spring-boot:run
+.\mvnw.cmd spring-boot:run   # macOS/Linux: ./mvnw spring-boot:run
 ```
-> **Windows:** `.\mvnw.cmd spring-boot:run`  
-> API runs at `http://localhost:8080` (H2 Console: `/h2-console`).
 
-**Frontend**
+**Frontend** (`http://localhost:3000`):
 ```bash
 cd springmart-frontend
 npm install
 npm start
 ```
-> App runs at `http://localhost:3000`.
 
 ---
 
@@ -101,7 +91,5 @@ npm start
 - **Backend**: [springmart-backend.onrender.com](https://springmart-backend.onrender.com/api/)
 
 ---
-
-## Author
 
 **Shreyan Sardar** — [Portfolio](https://shreyansr.vercel.app/) · [GitHub](https://github.com/shreyansr01) · [LinkedIn](https://www.linkedin.com/in/shreyansardar/)

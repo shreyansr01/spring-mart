@@ -132,7 +132,3 @@ export function getProductImageUrl(id, imageVersion) {
     const versionSuffix = imageVersion ? `?v=${imageVersion}` : "";
     return `${API_PREFIX}/products/image/${id}${versionSuffix}`;
 }
-
-export function getApiBaseUrl() {
-    return API_BASE_URL;
-}

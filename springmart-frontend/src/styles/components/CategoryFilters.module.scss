@@ -1,0 +1,71 @@
+/* src/styles/components/CategoryFilters.module.scss */
+@use '../index' as *;
+
+.categoryFilters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  padding: 0 0.5rem;
+  animation: filtersAppear 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+
+  @include respond-to(sm) {
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+    padding: 0;
+  }
+}
+
+.filterPill {
+  appearance: none;
+  background: $surface;
+  border: 1px solid $border-warm;
+  border-radius: 9999px;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: $dark-gray;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+  font-family: inherit;
+  line-height: 1.2;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  @include respond-to(sm) {
+    padding: 0.38rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  &:hover {
+    border-color: rgba(0, 0, 0, 0.25);
+    color: $dark;
+    background: #ffffff;
+  }
+
+  &.activePill {
+    background: $primary;
+    border-color: $primary;
+    color: $white;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(24, 24, 27, 0.15);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes filtersAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

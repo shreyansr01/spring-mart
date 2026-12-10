@@ -1,31 +1,37 @@
 package com.backend.springmart;
 
+import com.backend.springmart.dto.ProductImageData;
+import com.backend.springmart.dto.ProductResponse;
+import com.backend.springmart.repository.ProductRepository;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
-/**
- * Integration smoke test suite for the Spring Boot context life-cycle.
- * 
- * The {@code @SpringBootTest} annotation instructs Spring Boot to look for a main configuration class
- * (like {@code SpringMartApplication}) and start the full {@link org.springframework.context.ApplicationContext}.
- * This verifies that:
- * 1. All dependency injection configurations (such as {@code @Autowired}) resolve perfectly.
- * 2. Database schemas, properties, and JPA metadata match without startup failures.
- */
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
+
 @SpringBootTest
-class SpringMartApplicationTests
-{
+class SpringMartApplicationTests {
 
-	/**
-	 * Verifies that the Spring container boots up successfully.
-	 * 
-	 * No explicit assertion methods (like {@code Assertions.assertNotNull()}) are necessary here:
-	 * if any bean fails to instantiate, compile, or inject, the test runner will automatically 
-	 * throw an exception and fail this test method at boot time.
-	 */
-	@Test
-	void contextLoads()
-	{
-	}
+    @Autowired
+    private ProductRepository productRepository;
 
+    @Test
+    void contextLoadsAndProjectionsWork() {
+        Page<ProductResponse> page = productRepository.findAllProjected(PageRequest.of(0, 5));
+        assertFalse(page.isEmpty());
+        ProductResponse first = page.getContent().get(0);
+        assertNotNull(first.name());
+
+        List<ProductResponse> searched = productRepository.searchProducts(first.name());
+        assertFalse(searched.isEmpty());
+
+        ProductImageData image = productRepository.findImageById(first.id()).orElse(null);
+        assertNotNull(image);
+        assertNotNull(image.imageData());
+        assertTrue(image.imageData().length > 0);
+    }
 }

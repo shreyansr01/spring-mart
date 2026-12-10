@@ -20,6 +20,15 @@
   }
 }
 
+.fullWidth {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: none;
+}
+
 .iconWrapper {
   width: 52px;
   height: 52px;
@@ -49,7 +58,15 @@
   color: $secondary;
   margin-bottom: 1.5rem;
   line-height: 1.5;
-  max-width: 340px;
+  max-width: 440px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .actionButton {
@@ -77,5 +94,24 @@
 
   &:active {
     transform: scale(0.98);
+  }
+}
+
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1.25rem;
+  background: transparent;
+  color: $dark;
+  border: 1px solid $border-warm;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.2);
   }
 }

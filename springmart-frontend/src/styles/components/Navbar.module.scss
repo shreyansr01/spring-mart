@@ -1,0 +1,317 @@
+/* src/styles/components/Navbar.module.scss */
+@use '../index' as *;
+
+.navbar {
+  background: rgba(250, 249, 245, 0.85);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  padding: 0;
+  color: $dark;
+  position: sticky;
+  top: 0;
+  z-index: $z-index-sticky;
+  border-bottom: 1px solid $border-subtle;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  transition: $transition;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: 0;
+    height: 48px;
+    background: #faf9f5 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+.navbarContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: $container-width;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  height: 100%;
+
+  @include respond-to(md) {
+    padding: 0 1rem;
+    height: 48px !important;
+    min-height: 48px;
+  }
+}
+
+.navbarLeft {
+  display: flex;
+  align-items: center;
+  height: 100%;
+
+  @include respond-to(md) {
+    order: 1;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+  height: 100%;
+  gap: 0.5rem;
+
+  &:hover {
+    opacity: 0.75;
+
+    .logoSvg {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.logoSvg {
+  transition: $transition;
+  margin-right: 4px;
+  color: #1d1d1f;
+}
+
+.brand {
+  font-size: 1rem;
+  color: $dark;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  margin: 0;
+  padding: 0;
+}
+
+.navbarRight {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 100%;
+
+  @include respond-to(md) {
+    order: 3;
+  }
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+}
+
+.desktopNav {
+  display: flex;
+  gap: 0.5rem;
+  height: 100%;
+  align-items: center;
+
+  @include respond-to(md) {
+    display: none;
+  }
+
+  a {
+    color: $secondary;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    background: transparent;
+    font-weight: $font-weight-medium;
+    font-size: 0.84rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    position: relative;
+
+    &:hover {
+      color: $dark;
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    &.active {
+      color: $dark;
+      font-weight: $font-weight-semibold;
+      background: rgba(0, 0, 0, 0.06);
+    }
+  }
+}
+
+.hamburger {
+  display: none;
+  padding: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: $z-index-fixed;
+  border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.04);
+  }
+
+  @include respond-to(md) {
+    display: inline-flex;
+  }
+}
+
+.hamburgerBox {
+  width: 16px;
+  height: 11px;
+  display: inline-block;
+  position: relative;
+}
+
+.hamburgerInner,
+.hamburgerInner::before,
+.hamburgerInner::after {
+  width: 16px;
+  height: 1.2px;
+  background-color: #1d1d1f;
+  border-radius: 1px;
+  position: absolute;
+  transition: transform 0.35s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.35s ease;
+}
+
+.hamburgerInner {
+  top: 50%;
+  margin-top: -0.6px;
+  left: 0;
+
+  &::before,
+  &::after {
+    content: "";
+    display: block;
+  }
+
+  &::before {
+    top: -4.5px;
+  }
+
+  &::after {
+    bottom: -4.5px;
+  }
+}
+
+.hamburger.isActive .hamburgerInner {
+  background-color: transparent !important;
+
+  &::before {
+    transform: translateY(4.5px) rotate(45deg);
+    opacity: 1;
+  }
+
+  &::after {
+    transform: translateY(-4.5px) rotate(-45deg);
+    opacity: 1;
+  }
+}
+
+@include respond-to(md) {
+  .mobileBackdrop {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 1005;
+    animation: mobileBackdropFadeIn 0.2s ease;
+  }
+
+  .mobileMenu {
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    max-height: calc(100vh - 56px);
+    background: #faf9f5 !important;
+    border-bottom: 1px solid $border-warm;
+    box-shadow: $shadow-lg;
+    border-radius: 0 0 $radius-lg $radius-lg;
+    display: flex;
+    flex-direction: column;
+    z-index: 1010;
+    transform: translateY(-16px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.15rem 1.25rem 1.35rem 1.25rem;
+    transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1),
+      opacity 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+      visibility 0s linear 0.28s;
+
+    @include respond-to(sm) {
+      padding: 1rem 1rem 1.25rem 1rem;
+    }
+
+    &.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: transform 0.28s cubic-bezier(0.25, 1, 0.5, 1),
+        opacity 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+        visibility 0s linear 0s;
+    }
+  }
+
+  .mobileSearch {
+    margin-bottom: 0.85rem;
+    width: 100%;
+  }
+
+  .mobileLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    a {
+      color: $dark-gray;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: $font-weight-medium;
+      letter-spacing: -0.015em;
+      padding: 0.6rem 0.75rem;
+      border-radius: $radius-sm;
+      transition: $transition-fast;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        color: $dark;
+        background: rgba(0, 0, 0, 0.035);
+      }
+
+      &.active {
+        color: $dark;
+        font-weight: $font-weight-semibold;
+        background: rgba(0, 0, 0, 0.06);
+      }
+    }
+  }
+}
+
+@keyframes mobileBackdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

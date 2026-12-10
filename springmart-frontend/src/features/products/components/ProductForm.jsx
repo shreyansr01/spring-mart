@@ -72,6 +72,7 @@ function ProductForm({
                                 <label htmlFor="category">Category</label>
                                 <div className={styles.customSelectWrapper} ref={dropdownRef}>
                                     <button
+                                        id="category"
                                         type="button"
                                         className={`${styles.customSelectTrigger} ${isDropdownOpen ? styles.open : ""} ${errors.category ? styles.invalid : ""}`}
                                         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
