@@ -2,7 +2,7 @@
 
 > Full-stack product catalog built with Spring Boot and React. Features CRUD management, multi-field search, pagination, and cached image streaming.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-springmart.netlify.app-00ad9f?style=flat-square)](https://springmart.netlify.app/)
+[![Live](https://img.shields.io/badge/Live-springmart.netlify.app-00ad9f?style=flat-square)](https://springmart.netlify.app/)
 
 ---
 
