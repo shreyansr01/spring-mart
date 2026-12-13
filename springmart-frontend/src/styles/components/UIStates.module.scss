@@ -14,6 +14,7 @@
   border: 1px solid $border-warm;
   margin: 2rem auto;
   max-width: 440px;
+  width: 100%;
 
   @include respond-to(sm) {
     padding: 2rem 1.25rem;
@@ -22,11 +23,7 @@
 
 .fullWidth {
   grid-column: 1 / -1;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  border-radius: 12px;
-  box-shadow: none;
+  margin: 1.5rem auto;
 }
 
 .iconWrapper {
@@ -54,9 +51,9 @@
 }
 
 .description {
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   color: $secondary;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
   line-height: 1.5;
   max-width: 440px;
 }
@@ -67,6 +64,7 @@
   justify-content: center;
   gap: 0.75rem;
   flex-wrap: wrap;
+  margin-top: 0.75rem;
 }
 
 .actionButton {
@@ -79,7 +77,7 @@
   border: none;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: $transition-fast;
   box-shadow: $shadow-sm;
@@ -106,7 +104,7 @@
   border: 1px solid $border-warm;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: $transition-fast;
 

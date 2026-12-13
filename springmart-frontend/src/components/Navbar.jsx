@@ -43,6 +43,21 @@ function Navbar({ searchQuery = "", onSearch, onClearSearch, onResetApp }) {
         setIsOpen(false);
     }, [location.pathname]);
 
+    useEffect(() => {
+        if (!isOpen) {
+            return undefined;
+        }
+
+        function handleKeyDown(event) {
+            if (event.key === "Escape") {
+                setIsOpen(false);
+            }
+        }
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [isOpen]);
+
     const handleLogoClick = (e) => {
         e.preventDefault();
         closeMenu();
@@ -65,18 +80,19 @@ function Navbar({ searchQuery = "", onSearch, onClearSearch, onResetApp }) {
                         <Link to="/" className={styles.logo} onClick={handleLogoClick}>
                             <svg
                                 viewBox="0 0 24 24"
-                                width="24"
-                                height="24"
+                                width="22"
+                                height="22"
                                 stroke="currentColor"
-                                strokeWidth="2.2"
+                                strokeWidth="1.85"
                                 fill="none"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                                 className={styles.logoSvg}
+                                aria-hidden="true"
                             >
-                                <circle cx="9" cy="20" r="1" fill="currentColor" />
-                                <circle cx="18" cy="20" r="1" fill="currentColor" />
-                                <path d="M3 3h2.5l2 11h12l2.5-8H6.5" />
+                                <path d="M5.25 8.75h13.5l-.85 9.8a2.25 2.25 0 0 1-2.24 2.05H8.34a2.25 2.25 0 0 1-2.24-2.05l-.85-9.8Z" />
+                                <path d="M8.75 8.75V6.6a3.25 3.25 0 0 1 6.5 0v2.15" />
+                                <path d="M9 13.75h6" />
                             </svg>
                             <span className={styles.brand}>SpringMart</span>
                         </Link>

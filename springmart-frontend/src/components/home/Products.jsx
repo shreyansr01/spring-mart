@@ -1,11 +1,11 @@
 import React from "react";
-import { FiX } from "react-icons/fi";
 import CatalogEmptyState from "../../features/products/components/CatalogEmptyState";
 import CategoryFilters from "../../features/products/components/CategoryFilters";
 import ProductCard from "../../features/products/components/ProductCard";
 import SkeletonCard from "../../features/products/components/SkeletonCard";
 import { useCategoryFilter } from "../../features/products/hooks/useCategoryFilter";
 import LoadingMessage from "../../shared/components/LoadingMessage";
+import SearchStatusBar from "../../shared/components/SearchStatusBar";
 import { ErrorState } from "../../shared/components/UIStates";
 import styles from "../../styles/components/home/Products.module.scss";
 
@@ -32,36 +32,14 @@ const Products = React.forwardRef(({
   return (
     <section ref={ref} className={styles.productsSection}>
       {hasSearchQuery && !loading && !error && filteredProducts.length > 0 && (
-        <div className={styles.activeSearchBar}>
-          <div className={styles.activeSearchText}>
-            <span>Showing results for <strong>"{searchQuery}"</strong></span>
-            {selectedCategory !== "All" && (
-              <span> in <strong>{selectedCategory}</strong></span>
-            )}
-            <span className={styles.resultCount}>
-              ({filteredProducts.length} {filteredProducts.length === 1 ? "item" : "items"})
-            </span>
-          </div>
-          <div className={styles.activeSearchActions}>
-            {selectedCategory !== "All" && products.length > filteredProducts.length && (
-              <button
-                type="button"
-                className={styles.secondaryActionBtn}
-                onClick={() => setSelectedCategory("All")}
-              >
-                View all categories ({products.length})
-              </button>
-            )}
-            <button
-              type="button"
-              className={styles.clearSearchBtn}
-              onClick={onClearSearch}
-              title="Clear search"
-            >
-              Clear search <FiX />
-            </button>
-          </div>
-        </div>
+        <SearchStatusBar
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
+          filteredCount={filteredProducts.length}
+          totalCount={products.length}
+          onResetCategory={() => setSelectedCategory("All")}
+          onClearSearch={onClearSearch}
+        />
       )}
 
       {hasSearchQuery && !loading && !error && (
@@ -79,8 +57,8 @@ const Products = React.forwardRef(({
             <div className={styles.loadingWrapper}>
               <div className={styles.loadingContainer}>
                 <LoadingMessage
-                  message={searchQuery ? `Searching for "${searchQuery}"...` : "Connecting to server..."}
-                  subtitle={searchQuery ? "Looking for matching products..." : "The free server sleeps when idle. Please allow 1–2 minutes—it loads automatically."}
+                  message={searchQuery ? `Searching "${searchQuery}"...` : "Starting the server..."}
+                  subtitle={searchQuery ? "" : "It pauses when unused, so the first load can take a minute. Products will appear automatically."}
                 />
               </div>
             </div>
@@ -91,8 +69,8 @@ const Products = React.forwardRef(({
         ) : error ? (
           <ErrorState
             fullWidth
-            title="Could not load products"
-            description="Could not load products. Please try again."
+            title="Couldn’t load the catalog"
+            description="The server may still be waking up, or your connection dropped."
             onRetry={onRetry}
           />
         ) : filteredProducts.length === 0 ? (

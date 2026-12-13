@@ -2,7 +2,7 @@
 @use '../index' as *;
 
 .navbar {
-  background: rgba(250, 249, 245, 0.85);
+  background: rgba($surface-warm, 0.85);
   backdrop-filter: saturate(180%) blur(16px);
   -webkit-backdrop-filter: saturate(180%) blur(16px);
   padding: 0;
@@ -20,7 +20,7 @@
   @include respond-to(md) {
     padding: 0;
     height: 48px;
-    background: #faf9f5 !important;
+    background: $surface-warm !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
@@ -69,18 +69,24 @@
       transform: scale(1.05);
     }
   }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
 }
 
 .logoSvg {
   transition: $transition;
-  margin-right: 4px;
-  color: #1d1d1f;
+  color: $dark;
+  flex-shrink: 0;
 }
 
 .brand {
   font-size: 1rem;
   color: $dark;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.02em;
   margin: 0;
   padding: 0;
@@ -119,12 +125,12 @@
     white-space: nowrap;
     background: transparent;
     font-weight: $font-weight-medium;
-    font-size: 0.84rem;
+    font-size: 0.8125rem;
     letter-spacing: -0.01em;
     display: flex;
     align-items: center;
     padding: 0.35rem 0.75rem;
-    border-radius: 6px;
+    border-radius: 8px;
     position: relative;
 
     &:hover {
@@ -136,6 +142,11 @@
       color: $dark;
       font-weight: $font-weight-semibold;
       background: rgba(0, 0, 0, 0.06);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
     }
   }
 }
@@ -177,7 +188,7 @@
 .hamburgerInner::after {
   width: 16px;
   height: 1.2px;
-  background-color: #1d1d1f;
+  background-color: $dark;
   border-radius: 1px;
   position: absolute;
   transition: transform 0.35s cubic-bezier(0.3, 0, 0.1, 1), opacity 0.35s ease;
@@ -238,7 +249,8 @@
     right: 0;
     bottom: auto;
     max-height: calc(100vh - 56px);
-    background: #faf9f5 !important;
+    max-height: calc(100dvh - 56px);
+    background: $surface-warm !important;
     border-bottom: 1px solid $border-warm;
     box-shadow: $shadow-lg;
     border-radius: 0 0 $radius-lg $radius-lg;
@@ -287,7 +299,8 @@
       font-size: 0.95rem;
       font-weight: $font-weight-medium;
       letter-spacing: -0.015em;
-      padding: 0.6rem 0.75rem;
+      padding: 0.65rem 0.85rem;
+      min-height: 44px;
       border-radius: $radius-sm;
       transition: $transition-fast;
       display: flex;
@@ -302,6 +315,11 @@
         color: $dark;
         font-weight: $font-weight-semibold;
         background: rgba(0, 0, 0, 0.06);
+      }
+
+      &:focus-visible {
+        outline: 2px solid $primary;
+        outline-offset: 2px;
       }
     }
   }

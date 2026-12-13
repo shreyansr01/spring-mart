@@ -1,0 +1,312 @@
+/* src/styles/components/ProductDetailModal.module.scss */
+@use '../index' as *;
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(28, 25, 23, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10050;
+  padding: $spacing-md;
+  animation: fadeIn 0.15s cubic-bezier(0.25, 1, 0.5, 1);
+
+  @include respond-to(sm) {
+    padding: 1rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 1rem));
+  }
+}
+
+.modalContent {
+  background: $surface;
+  border-radius: 16px;
+  border: 1px solid $border-warm;
+  box-shadow: $shadow-xl;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  position: relative;
+  animation: scaleIn 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+
+  @include respond-to(md) {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+}
+
+.closeButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  color: $dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: $transition-fast;
+
+  @include respond-to(sm) {
+    width: 36px;
+    height: 36px;
+  }
+
+  &:hover {
+    background: $primary;
+    color: $white;
+    border-color: $primary;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.imageStage {
+  background: $surface-warm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-right: 1px solid $border-warm;
+  min-height: 280px;
+
+  @include respond-to(md) {
+    border-right: none;
+    border-bottom: 1px solid $border-warm;
+    min-height: 220px;
+    padding: 1.5rem;
+  }
+}
+
+.productImage {
+  max-width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+
+  @include respond-to(md) {
+    max-height: 190px;
+  }
+}
+
+.detailsPane {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  @include respond-to(sm) {
+    padding: 1.25rem;
+  }
+}
+
+.metaInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $secondary;
+  font-weight: 600;
+  padding-right: 2rem;
+}
+
+.separator {
+  color: $secondary-light;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $dark;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.25rem 0 0.5rem 0;
+  border-bottom: 1px solid $border-warm;
+}
+
+.price {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $dark;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.stockBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: $secondary;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.stockDot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  min-height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.inStock .stockDot {
+  background-color: $success;
+}
+
+.outOfStock {
+  color: $error;
+
+  .stockDot {
+    background-color: $error;
+  }
+}
+
+.description {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: $dark-gray;
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.specList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0.25rem 0 0 0;
+  padding: 0.75rem;
+  background: $canvas;
+  border: 1px solid $border-warm;
+  border-radius: 10px;
+
+  @include respond-to(xs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.specItem {
+  dt {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: $secondary;
+    margin-bottom: 2px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $dark;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.secondaryButton,
+.primaryButton {
+  flex: 1;
+  min-height: 40px;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition-fast;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  @include respond-to(sm) {
+    min-height: 44px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.secondaryButton {
+  background: transparent;
+  color: $dark;
+  border: 1px solid $border-warm;
+
+  &:hover {
+    background: rgba($primary, 0.03);
+    border-color: rgba($primary, 0.2);
+  }
+}
+
+.primaryButton {
+  background: $primary;
+  color: $white;
+  border: 1px solid transparent;
+  box-shadow: $shadow-sm;
+
+  &:hover {
+    background: $primary-dark;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

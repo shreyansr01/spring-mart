@@ -46,7 +46,7 @@ function Home({ searchQuery = "", onClearSearch, resetToken = 0, imageVersion, r
                         }
                     }, RETRY_DELAY_MS);
                 } else {
-                    setError(err?.message || "Could not load products.");
+                    setError(err?.message || "The server may still be waking up, or your connection dropped.");
                     setProducts([]);
                     setLoading(false);
                 }

@@ -96,15 +96,15 @@ export function validateProduct(product, { requireImage = false } = {}) {
     const errors = {};
 
     if (!product.name.trim()) {
-        errors.name = "Product name is required";
+        errors.name = "Name is required";
     }
 
     if (!product.price || product.price <= 0) {
-        errors.price = "Price must be greater than 0";
+        errors.price = "Enter a price above 0";
     }
 
     if (!product.category) {
-        errors.category = "Category is required";
+        errors.category = "Pick a category";
     }
 
     if (!product.brand.trim()) {
@@ -112,11 +112,11 @@ export function validateProduct(product, { requireImage = false } = {}) {
     }
 
     if (product.quantity !== "" && product.quantity < 0) {
-        errors.quantity = "Quantity cannot be negative";
+        errors.quantity = "Must be 0 or more";
     }
 
     if (requireImage) {
-        errors.image = "Product image is required";
+        errors.image = "Image is required";
     }
 
     return errors;
@@ -135,14 +135,18 @@ export function toProductFieldValue(name, value, type, checked) {
 }
 
 export function getFriendlyProductErrorMessage(error, fallbackMessage) {
-    const rawMessage = error?.payload?.message || error?.message || fallbackMessage;
+    const rawMessage = error?.payload?.message || error?.message || "";
 
     if (rawMessage.includes("Failed to fetch")) {
-        return "Could not reach server. Check your connection or try a smaller image.";
+        return "Couldn’t reach the server. Check your connection or try a smaller image.";
     }
 
     if (rawMessage.includes("Cannot deserialize value of type `java.lang.Integer`")) {
-        return "Please enter a whole number without decimals.";
+        return "Whole numbers only.";
+    }
+
+    if (!rawMessage || /^(GET|POST|PUT|DELETE)\s+\//.test(rawMessage) || rawMessage === "An unexpected error occurred") {
+        return fallbackMessage;
     }
 
     return rawMessage;

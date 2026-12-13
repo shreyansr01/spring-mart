@@ -22,14 +22,14 @@
 }
 
 :global(.Toastify__toast) {
-  border-radius: 12px; /* Premium sleek squircle */
+  border-radius: 12px;
   padding: 0;
   min-height: auto;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.02); /* Soft iOS-style double shadow */
-  border: 1px solid rgba(0, 0, 0, 0.055);
+  box-shadow: $shadow-lg;
+  border: 1px solid $border-warm;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba($surface-warm, 0.96);
   font-family: inherit;
   margin-bottom: $spacing-xs;
   overflow: hidden;
@@ -64,18 +64,18 @@
   border-radius: 50%;
 
   &.success {
-    background: rgba(36, 178, 75, 0.08);
-    color: #24b24b;
+    background: rgba($success, 0.1);
+    color: $success;
   }
 
   &.error {
-    background: rgba(255, 59, 48, 0.08);
-    color: #ff3b30;
+    background: rgba($error, 0.1);
+    color: $error;
   }
 
   &.info {
-    background: rgba(0, 102, 204, 0.08);
-    color: #0066cc;
+    background: rgba($info, 0.1);
+    color: $info;
   }
 
   svg {
@@ -86,7 +86,7 @@
 
 .toastMessage {
   flex: 1;
-  font-size: 0.82rem; /* Clean and compact */
+  font-size: 0.8125rem; /* Clean and compact */
   font-weight: 500;
   line-height: 1.35;
   color: $dark;
@@ -102,15 +102,15 @@
   justify-content: center;
   cursor: pointer;
   padding: 4px;
-  border-radius: 4px;
+  border-radius: 6px;
   transition: all 0.2s ease;
-  opacity: 0.5;
+  opacity: 0.6;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
   @include respond-to(sm) {
     padding: 6px;
-    opacity: 0.7;
+    opacity: 0.75;
   }
 
   svg {
@@ -120,7 +120,13 @@
 
   &:hover {
     opacity: 1;
-    background: rgba(0, 0, 0, 0.04);
+    background: rgba($primary, 0.05);
     color: $dark;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 }

@@ -9,8 +9,6 @@ const Footer = () => {
       <div className={styles.footerContent}>
         <div className={styles.left}>
           <span className={styles.brand}>SpringMart</span>
-          <span className={styles.dot} aria-hidden="true">•</span>
-          <span className={styles.tagline}>Product catalog</span>
         </div>
 
         <div className={styles.right}>

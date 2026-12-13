@@ -1,41 +1,34 @@
 /* src/styles/variables.scss */
-// Apple-inspired minimalist design system variables
 
-// Primary Colors - Modern minimalist ink and subtle accent palette
-$primary: #18181b; // Refined ink black
-$primary-dark: #09090b;
-$primary-light: #27272a;
-$primary-gradient: linear-gradient(180deg, #27272a 0%, #18181b 100%);
-$primary-gradient-subtle: linear-gradient(180deg, rgba(24, 24, 27, 0.03) 0%, rgba(24, 24, 27, 0.01) 100%);
+// Primary Colors - Warm charcoal ink
+$primary: #1c1917;
+$primary-dark: #0c0a09;
 
-// Secondary & Accent Colors - Understated and modern
-$secondary: #71717a; // Balanced neutral gray
-$secondary-dark: #52525b;
-$secondary-light: #a1a1aa;
-$secondary-gradient: linear-gradient(180deg, #71717a 0%, #52525b 100%);
-
-$accent: #2563eb; // Clean cobalt accent for interactive links when needed
-$accent-dark: #1d4ed8;
-$accent-light: #3b82f6;
+// Secondary & Muted Colors - Warm stone ramp
+$secondary: #6b655e;
+$secondary-dark: #57534e;
+$secondary-light: #9e988f;
 
 // Neutral Colors - Warm gallery canvas & crisp white surfaces
-$dark: #18181b;          // Primary text (deep charcoal ink)
-$dark-gray: #52525b;     // Secondary text
-$gray: #71717a;          // Muted text
-$light-gray: #e4e4e7;    // Crisp separator
+$dark: #1c1917;          // Primary text
+$dark-gray: #57534e;     // Secondary text
+$gray: #6b655e;          // Muted text
+$light-gray: #e2ddd3;    // Warm separator & toggle track
 $lighter-gray: #eeece5;  // Inset warm surfaces
 $light: #ffffff;
 $white: #ffffff;
-$canvas: #f7f6f1;        // Rich warm gallery ivory canvas
+$canvas: #f7f6f1;        // Warm gallery ivory canvas
 $surface: #ffffff;       // Clean elevated card surface
+$surface-warm: #faf9f5;  // Frosted navbar & product image stage
 $border-warm: #eae7df;   // Warm hairline border
-$border-subtle: rgba(0, 0, 0, 0.06);
+$border-subtle: rgba(28, 25, 23, 0.06);
 
-// Status Colors - Clean, subtle and accessible
-$success: #16a34a; // Refined emerald green
-$warning: #d97706; // Warm amber
-$error: #dc2626;   // Crisp crimson
-$info: #2563eb;
+// Status Colors - Muted editorial tones
+$success: #15803d;
+$warning: #b45309;
+$error: #b91c1c;
+$error-dark: #991b1b;
+$info: #1d4ed8;
 
 // Shadows - Natural, soft, featherweight ambient depth (no artificial blue glows)
 $shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);

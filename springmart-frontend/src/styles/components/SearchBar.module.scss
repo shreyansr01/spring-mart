@@ -8,9 +8,9 @@
   border: 1px solid rgba(0, 0, 0, 0.07);
   border-radius: 8px;
   padding: 0 10px;
-  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   height: 34px;
-  width: 210px;
+  width: 230px;
   position: relative;
 
   &:hover {
@@ -21,8 +21,7 @@
   &:focus-within {
     border-color: $dark;
     background: $surface;
-    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.06);
-    width: 340px;
+    box-shadow: 0 0 0 3px rgba($primary, 0.06);
   }
 }
 
@@ -43,7 +42,7 @@
   border: none;
   padding: 0 0 0 8px;
   color: $dark;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   height: 100%;
   min-width: 0;
   outline: none;
@@ -76,7 +75,7 @@
 
   &:hover {
     background: rgba(0, 0, 0, 0.16);
-    color: #000000;
+    color: $dark;
   }
 
   svg {

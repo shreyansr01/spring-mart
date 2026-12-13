@@ -21,7 +21,7 @@
   justify-content: space-between;
   align-items: center;
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
   color: $secondary;
 
@@ -42,19 +42,6 @@
     font-weight: 600;
     color: $dark;
     letter-spacing: -0.01em;
-    font-size: inherit;
-  }
-
-  .dot {
-    color: $secondary-light;
-    font-size: 0.65rem;
-    line-height: 1;
-    user-select: none;
-  }
-
-  .tagline {
-    color: $dark-gray;
-    font-weight: 400;
     font-size: inherit;
   }
 }
@@ -98,5 +85,11 @@
     .icon {
       transform: translate(1px, -1px);
     }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }

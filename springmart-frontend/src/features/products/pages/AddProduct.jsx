@@ -22,6 +22,7 @@ function AddProduct({ onProductUpdate }) {
         setLoading,
         handleChange,
         handleImageChange,
+        handleImageDrop,
         resetForm,
         scheduleRedirect,
     } = useProductForm();
@@ -35,7 +36,7 @@ function AddProduct({ onProductUpdate }) {
         setErrors(nextErrors);
 
         if (Object.keys(nextErrors).length > 0) {
-            showErrorToast("Please fill in all required fields.");
+            showErrorToast("Check the highlighted fields.");
             return;
         }
 
@@ -47,13 +48,13 @@ function AddProduct({ onProductUpdate }) {
 
             if (response.status === 201) {
                 succeeded = true;
-                showSuccessToast("Product added.");
+                showSuccessToast("Product added");
                 onProductUpdate?.();
                 resetForm();
                 scheduleRedirect(() => navigate("/products"), 2000);
             }
         } catch (error) {
-            showErrorToast(getFriendlyProductErrorMessage(error, "Could not add product. Please try again."));
+            showErrorToast(getFriendlyProductErrorMessage(error, "Couldn’t add product. Try again."));
         } finally {
             if (!succeeded) {
                 setLoading(false);
@@ -72,6 +73,7 @@ function AddProduct({ onProductUpdate }) {
             loading={loading}
             onChange={handleChange}
             onImageChange={handleImageChange}
+            onImageDrop={handleImageDrop}
             onSubmit={handleSubmit}
         />
     );

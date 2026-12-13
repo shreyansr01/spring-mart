@@ -1,4 +1,5 @@
 /* src/styles/components/ConfirmationModal.module.scss */
+@use 'sass:color';
 @use '../index' as *;
 
 .modalOverlay {
@@ -7,7 +8,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(28, 25, 23, 0.38);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -56,18 +57,23 @@
   margin: 0 auto;
 
   &.danger {
-    background: rgba(220, 38, 38, 0.08);
+    background: rgba($error, 0.08);
     color: $error;
   }
 
   &.warning {
-    background: rgba(217, 119, 6, 0.08);
+    background: rgba($warning, 0.08);
     color: $warning;
   }
 
   &.info {
-    background: rgba(24, 24, 27, 0.06);
+    background: rgba($primary, 0.06);
     color: $dark;
+  }
+
+  &.success {
+    background: rgba($success, 0.1);
+    color: $success;
   }
 
   svg {
@@ -83,16 +89,18 @@
 .title {
   font-size: 1.15rem;
   font-weight: 700;
+  line-height: 1.25;
   color: $dark;
   margin: 0 0 6px 0;
   letter-spacing: -0.02em;
 }
 
 .message {
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: $secondary;
   margin: 0;
   line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 
 .actions {
@@ -106,7 +114,7 @@
   padding: 0.55rem $spacing-md;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   cursor: pointer;
   transition: $transition-fast;
   border: 1px solid transparent;
@@ -119,14 +127,18 @@
   -webkit-tap-highlight-color: transparent;
 
   @include respond-to(sm) {
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.65rem 0.85rem;
-    font-size: 0.86rem;
   }
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 }
 
@@ -136,8 +148,8 @@
   border: 1px solid $border-warm;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.03);
-    border-color: rgba(0, 0, 0, 0.15);
+    background: rgba($primary, 0.03);
+    border-color: rgba($primary, 0.2);
   }
 
   &:active {
@@ -146,20 +158,38 @@
 }
 
 .confirmButton {
+  background: $primary;
   color: $white;
+  box-shadow: $shadow-sm;
 
   &.danger {
     background: $error;
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.2);
+    box-shadow: 0 2px 8px rgba($error, 0.2);
 
     &:hover {
-      background: #b91c1c;
+      background: $error-dark;
     }
   }
 
-  &.primary {
+  &.warning {
+    background: $warning;
+
+    &:hover {
+      background: color.adjust($warning, $lightness: -6%);
+    }
+  }
+
+  &.success {
+    background: $success;
+
+    &:hover {
+      background: color.adjust($success, $lightness: -6%);
+    }
+  }
+
+  &.primary,
+  &.info {
     background: $primary;
-    box-shadow: $shadow-sm;
 
     &:hover {
       background: $primary-dark;

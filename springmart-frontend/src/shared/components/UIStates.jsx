@@ -3,8 +3,8 @@ import { FiAlertCircle, FiRefreshCw, FiShoppingBag } from "react-icons/fi";
 import styles from "../../styles/components/UIStates.module.scss";
 
 export function EmptyState({
-    title = "No items found",
-    description = "No items to show.",
+    title = "Nothing here",
+    description = "No matching items.",
     action,
     secondaryAction,
     icon: Icon = FiShoppingBag,
@@ -16,7 +16,7 @@ export function EmptyState({
                 <Icon className={styles.icon} />
             </div>
             <h3 className={styles.title}>{title}</h3>
-            <p className={styles.description}>{description}</p>
+            {description && <p className={styles.description}>{description}</p>}
             {(action || secondaryAction) && (
                 <div className={styles.actions}>
                     {action && (
@@ -36,8 +36,8 @@ export function EmptyState({
 }
 
 export function ErrorState({
-    title = "Something went wrong",
-    description = "Could not load content. Please try again.",
+    title = "Couldn’t load this view",
+    description = "Check your connection and try again.",
     onRetry,
     fullWidth = false,
 }) {
@@ -47,7 +47,7 @@ export function ErrorState({
                 <FiAlertCircle className={styles.icon} />
             </div>
             <h3 className={styles.title}>{title}</h3>
-            <p className={styles.description}>{description}</p>
+            {description && <p className={styles.description}>{description}</p>}
             {onRetry && (
                 <button type="button" className={styles.actionButton} onClick={onRetry}>
                     <FiRefreshCw className={styles.buttonIcon} />

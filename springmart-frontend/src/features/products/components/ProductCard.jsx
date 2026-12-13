@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import styles from "../../../styles/components/ProductCard.module.scss";
@@ -6,6 +6,7 @@ import ConfirmationModal from "../../../shared/components/ConfirmationModal";
 import { showErrorToast, showSuccessToast } from "../../../shared/toast";
 import { deleteProduct, getProductImageUrl } from "../api";
 import { toBoolean } from "../form-utils";
+import ProductDetailModal from "./ProductDetailModal";
 
 function ProductCard({ product, imageVersion, onProductDelete }) {
     const { id, name, brand, price, inStock: rawInStock, category } = product;
@@ -13,29 +14,17 @@ function ProductCard({ product, imageVersion, onProductDelete }) {
     const navigate = useNavigate();
     const formattedPrice = new Intl.NumberFormat("en-IN").format(Number(price) || 0);
 
-    const cardRef = useRef(null);
-    const [isTouchDevice, setIsTouchDevice] = useState(false);
+    const [showDetailModal, setShowDetailModal] = useState(false);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
 
     const imageUrl = getProductImageUrl(id, imageVersion);
 
-    useEffect(() => {
-        setIsTouchDevice("ontouchstart" in window || navigator.maxTouchPoints > 0);
-    }, []);
-
-    function handleTouchStart() {
-        if (!isTouchDevice || !cardRef.current) {
-            return;
+    function handleCardKeyDown(event) {
+        if ((event.key === "Enter" || event.key === " ") && event.target === event.currentTarget) {
+            event.preventDefault();
+            setShowDetailModal(true);
         }
-
-        cardRef.current.classList.add(styles.touchHover);
-
-        setTimeout(() => {
-            if (cardRef.current) {
-                cardRef.current.classList.remove(styles.touchHover);
-            }
-        }, 3000);
     }
 
     function handleImageError(event) {
@@ -52,13 +41,16 @@ function ProductCard({ product, imageVersion, onProductDelete }) {
             if (status === 204) {
                 showSuccessToast("Product deleted");
                 onProductDelete?.();
-            } else if (status === 404) {
-                showErrorToast("Product not found.");
             } else {
-                showErrorToast("Could not delete product.");
+                showErrorToast("Couldn’t delete product");
             }
-        } catch {
-            showErrorToast("Could not delete product. Please try again.");
+        } catch (error) {
+            if (error?.status === 404) {
+                showErrorToast("Product already deleted");
+                onProductDelete?.();
+            } else {
+                showErrorToast("Couldn’t delete product. Try again.");
+            }
         } finally {
             setIsDeleting(false);
             setShowDeleteModal(false);
@@ -67,7 +59,14 @@ function ProductCard({ product, imageVersion, onProductDelete }) {
 
     return (
         <>
-            <div className={styles.productCard} ref={cardRef} onTouchStart={handleTouchStart}>
+            <div
+                className={`${styles.productCard} ${!inStock ? styles.outOfStockCard : ""}`}
+                role="button"
+                tabIndex={0}
+                onClick={() => setShowDetailModal(true)}
+                onKeyDown={handleCardKeyDown}
+                aria-label={`View details for ${name}`}
+            >
                 <div className={styles.imageContainer}>
                     <img
                         src={imageUrl}
@@ -124,14 +123,23 @@ function ProductCard({ product, imageVersion, onProductDelete }) {
                 </div>
             </div>
 
+            <ProductDetailModal
+                isOpen={showDetailModal}
+                product={product}
+                imageUrl={imageUrl}
+                onClose={() => setShowDetailModal(false)}
+                onEdit={() => navigate(`/edit/${id}`)}
+            />
+
             <ConfirmationModal
                 isOpen={showDeleteModal}
                 onClose={() => setShowDeleteModal(false)}
                 onConfirm={handleConfirmDelete}
-                title="Delete product"
-                message={`Are you sure you want to delete "${name}"? This cannot be undone.`}
+                title={`Delete "${name}"?`}
+                message="This permanently removes it from the catalog."
                 confirmText="Delete"
                 cancelText="Cancel"
+                loadingText="Deleting..."
                 type="danger"
                 loading={isDeleting}
             />

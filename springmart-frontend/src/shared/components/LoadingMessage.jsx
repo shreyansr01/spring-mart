@@ -1,25 +1,10 @@
-import React, { useState } from "react";
-import { FiX } from "react-icons/fi";
+import React from "react";
 import styles from "../../styles/components/LoadingMessage.module.scss";
 
 function LoadingMessage({
-    onDismiss,
-    message = "Connecting to server...",
-    subtitle = "The free server sleeps when idle. Please allow 1–2 minutes—it loads automatically.",
+    message = "Starting the server...",
+    subtitle = "It pauses when unused, so the first load can take a minute. Products will appear automatically.",
 }) {
-    const [isVisible, setIsVisible] = useState(true);
-
-    function handleDismiss() {
-        setIsVisible(false);
-        if (onDismiss) {
-            onDismiss();
-        }
-    }
-
-    if (!isVisible) {
-        return null;
-    }
-
     return (
         <div className={styles.loadingMessage}>
             <div className={styles.progressBar}>
@@ -31,16 +16,6 @@ function LoadingMessage({
                     <h4 className={styles.message}>{message}</h4>
                     {subtitle && <p className={styles.timeInfo}>{subtitle}</p>}
                 </div>
-
-                {onDismiss && (
-                    <button
-                        className={styles.dismissButton}
-                        onClick={handleDismiss}
-                        aria-label="Dismiss"
-                    >
-                        <FiX />
-                    </button>
-                )}
             </div>
         </div>
     );

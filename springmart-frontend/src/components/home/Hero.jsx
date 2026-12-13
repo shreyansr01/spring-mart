@@ -6,12 +6,12 @@ const Hero = () => {
     <section className={styles.hero}>
       <div className={styles.heroContent}>
         <h1 className={styles.heroTitle}>
-          Everyday products,<br />
-          kept simple.
+          Everyday goods,<br />
+          ready to browse.
         </h1>
         
         <p className={styles.heroSubtitle}>
-          Browse items, check live stock, and add your favorite products.
+          Search items, check stock, or add your own.
         </p>
       </div>
     </section>

@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
 import { FiCheck, FiChevronDown, FiUploadCloud } from "react-icons/fi";
+import LoadingMessage from "../../../shared/components/LoadingMessage";
 import styles from "../../../styles/components/AddProduct.module.scss";
 import { PRODUCT_CATEGORIES } from "../form-utils";
+
+const CATEGORY_OPTIONS = ["", ...PRODUCT_CATEGORIES];
 
 function ProductForm({
     title,
@@ -11,12 +14,17 @@ function ProductForm({
     imagePreview,
     errors,
     loading,
+    isFetching = false,
     previewLabel,
     onChange,
     onImageChange,
+    onImageDrop,
+    onCancel,
     onSubmit,
 }) {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [highlightedIndex, setHighlightedIndex] = useState(0);
+    const [isDragging, setIsDragging] = useState(false);
     const dropdownRef = useRef(null);
 
     useEffect(() => {
@@ -29,6 +37,99 @@ function ProductForm({
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
 
+    useEffect(() => {
+        if (isDropdownOpen) {
+            const currentIndex = CATEGORY_OPTIONS.indexOf(product.category);
+            setHighlightedIndex(currentIndex >= 0 ? currentIndex : 0);
+        }
+    }, [isDropdownOpen, product.category]);
+
+    function selectCategory(value) {
+        onChange({ target: { name: "category", value } });
+        setIsDropdownOpen(false);
+    }
+
+    function handleCategoryKeyDown(event) {
+        if (event.key === "Escape") {
+            setIsDropdownOpen(false);
+            return;
+        }
+
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            if (!isDropdownOpen) {
+                setIsDropdownOpen(true);
+            } else {
+                setHighlightedIndex((prev) => (prev + 1) % CATEGORY_OPTIONS.length);
+            }
+            return;
+        }
+
+        if (event.key === "ArrowUp") {
+            event.preventDefault();
+            if (!isDropdownOpen) {
+                setIsDropdownOpen(true);
+            } else {
+                setHighlightedIndex((prev) => (prev - 1 + CATEGORY_OPTIONS.length) % CATEGORY_OPTIONS.length);
+            }
+            return;
+        }
+
+        if (event.key === "Home" && isDropdownOpen) {
+            event.preventDefault();
+            setHighlightedIndex(0);
+            return;
+        }
+
+        if (event.key === "End" && isDropdownOpen) {
+            event.preventDefault();
+            setHighlightedIndex(CATEGORY_OPTIONS.length - 1);
+            return;
+        }
+
+        if ((event.key === "Enter" || event.key === " ") && isDropdownOpen) {
+            event.preventDefault();
+            selectCategory(CATEGORY_OPTIONS[highlightedIndex]);
+        }
+    }
+
+    function handleDragOver(event) {
+        event.preventDefault();
+        if (!isDragging) {
+            setIsDragging(true);
+        }
+    }
+
+    function handleDragLeave(event) {
+        event.preventDefault();
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsDragging(false);
+        }
+    }
+
+    function handleDrop(event) {
+        event.preventDefault();
+        setIsDragging(false);
+        const file = event.dataTransfer?.files?.[0];
+        if (file) {
+            onImageDrop?.(file);
+        }
+    }
+
+    if (isFetching) {
+        return (
+            <div className={styles.pageWrapper}>
+                <h1 className={styles.pageTitle}>{title}</h1>
+                <div className={styles.fetchingContainer}>
+                    <LoadingMessage
+                        message="Loading product..."
+                        subtitle=""
+                    />
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div className={styles.pageWrapper}>
             <h1 className={styles.pageTitle}>{title}</h1>
@@ -38,13 +139,13 @@ function ProductForm({
                     {/* Left Column: Essential Product Data */}
                     <div className={styles.columnLeft}>
                         <div className={styles.formGroup}>
-                            <label htmlFor="name">Product Name</label>
+                            <label htmlFor="name">Name</label>
                             <input
                                 id="name"
                                 name="name"
                                 value={product.name}
                                 onChange={onChange}
-                                placeholder="e.g. Wireless Headphones"
+                                placeholder="Wireless Headphones"
                                 required
                                 className={`${styles.styledInput} ${errors.name ? styles.invalid : ""}`}
                                 aria-describedby={errors.name ? "name-error" : undefined}
@@ -60,7 +161,7 @@ function ProductForm({
                                     name="brand"
                                     value={product.brand}
                                     onChange={onChange}
-                                    placeholder="e.g. Sony"
+                                    placeholder="Sony"
                                     required
                                     className={`${styles.styledInput} ${errors.brand ? styles.invalid : ""}`}
                                     aria-describedby={errors.brand ? "brand-error" : undefined}
@@ -74,8 +175,9 @@ function ProductForm({
                                     <button
                                         id="category"
                                         type="button"
-                                        className={`${styles.customSelectTrigger} ${isDropdownOpen ? styles.open : ""} ${errors.category ? styles.invalid : ""}`}
+                                        className={`${styles.customSelectTrigger} ${isDropdownOpen ? styles.open : ""} ${!product.category ? styles.placeholder : ""} ${errors.category ? styles.invalid : ""}`}
                                         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                                        onKeyDown={handleCategoryKeyDown}
                                         aria-haspopup="listbox"
                                         aria-expanded={isDropdownOpen}
                                     >
@@ -84,31 +186,22 @@ function ProductForm({
                                     </button>
                                     {isDropdownOpen && (
                                         <ul className={styles.customSelectOptions} role="listbox">
-                                            <li
-                                                className={`${styles.customSelectOption} ${product.category === "" ? styles.selected : ""}`}
-                                                role="option"
-                                                aria-selected={product.category === ""}
-                                                onClick={() => {
-                                                    onChange({ target: { name: "category", value: "" } });
-                                                    setIsDropdownOpen(false);
-                                                }}
-                                            >
-                                                Select category
-                                            </li>
-                                            {PRODUCT_CATEGORIES.map((category) => (
-                                                <li
-                                                    key={category}
-                                                    className={`${styles.customSelectOption} ${product.category === category ? styles.selected : ""}`}
-                                                    role="option"
-                                                    aria-selected={product.category === category}
-                                                    onClick={() => {
-                                                        onChange({ target: { name: "category", value: category } });
-                                                        setIsDropdownOpen(false);
-                                                    }}
-                                                >
-                                                    {category}
-                                                </li>
-                                            ))}
+                                            {CATEGORY_OPTIONS.map((category, index) => {
+                                                const isSelected = product.category === category;
+                                                const isHighlighted = highlightedIndex === index;
+                                                return (
+                                                    <li
+                                                        key={category || "__empty__"}
+                                                        className={`${styles.customSelectOption} ${isSelected ? styles.selected : ""} ${isHighlighted ? styles.highlighted : ""}`}
+                                                        role="option"
+                                                        aria-selected={isSelected}
+                                                        onMouseEnter={() => setHighlightedIndex(index)}
+                                                        onClick={() => selectCategory(category)}
+                                                    >
+                                                        {category || "Select category"}
+                                                    </li>
+                                                );
+                                            })}
                                         </ul>
                                     )}
                                 </div>
@@ -167,7 +260,7 @@ function ProductForm({
                                 name="description"
                                 value={product.description}
                                 onChange={onChange}
-                                placeholder="Add a brief description..."
+                                placeholder="Specs, materials, or notes..."
                                 maxLength="500"
                                 className={styles.styledTextarea}
                                 aria-describedby="description-info"
@@ -178,7 +271,7 @@ function ProductForm({
                     {/* Right Column: Image, Attributes & Action */}
                     <div className={styles.columnRight}>
                         <div className={styles.formGroup}>
-                            <label className={styles.fieldLabel} htmlFor="image">Product Image</label>
+                            <label className={styles.fieldLabel} htmlFor="image">Image</label>
                             <div className={styles.fileUploadContainer}>
                                 <input
                                     id="image"
@@ -188,31 +281,42 @@ function ProductForm({
                                     className={styles.hiddenFileInput}
                                     aria-describedby={errors.image ? "image-error" : "image-info"}
                                 />
-                                <label htmlFor="image" className={`${styles.uploadDropzone} ${errors.image ? styles.invalid : ""}`}>
-                                    <div className={styles.uploadIconBadge}>
-                                        <FiUploadCloud className={styles.uploadIcon} />
-                                    </div>
-                                    <span className={styles.uploadTitle}>Choose or drop an image</span>
-                                    <span className={styles.uploadSpecs}>JPG, PNG, WebP • Max 5MB</span>
+                                <label
+                                    htmlFor="image"
+                                    className={`${styles.uploadDropzone} ${imagePreview ? styles.hasPreview : ""} ${isDragging ? styles.dragging : ""} ${errors.image ? styles.invalid : ""}`}
+                                    onDragOver={handleDragOver}
+                                    onDragLeave={handleDragLeave}
+                                    onDrop={handleDrop}
+                                >
+                                    {imagePreview ? (
+                                        <>
+                                            <img
+                                                src={imagePreview}
+                                                alt="Preview"
+                                                className={styles.previewImg}
+                                                onError={(event) => {
+                                                    event.target.onerror = null;
+                                                    event.target.src = "/no_image.jpg";
+                                                }}
+                                            />
+                                            <span className={styles.previewHint}>
+                                                {previewLabel ? `${previewLabel} • ` : ""}Click or drop to replace
+                                            </span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <div className={styles.uploadIconBadge}>
+                                                <FiUploadCloud className={styles.uploadIcon} />
+                                            </div>
+                                            <span className={styles.uploadTitle}>Drop an image, or click to browse</span>
+                                            <span className={styles.uploadSpecs}>JPG, PNG, WebP • Max 5 MB, 1920×1080</span>
+                                        </>
+                                    )}
                                 </label>
                             </div>
                             {errors.image ? (
                                 <span id="image-error" className={styles.validationMessage}>{errors.image}</span>
                             ) : null}
-                            {imagePreview && (
-                                <div className={styles.previewContainer}>
-                                    {previewLabel && (
-                                        <div className={styles.previewLabel}>{previewLabel}</div>
-                                    )}
-                                    <div className={styles.imagePreviewBox}>
-                                        <img
-                                            src={imagePreview}
-                                            alt="Preview"
-                                            className={styles.previewImg}
-                                        />
-                                    </div>
-                                </div>
-                            )}
                         </div>
 
                         <div className={styles.formRow}>
@@ -257,24 +361,33 @@ function ProductForm({
                         </div>
 
                         <div className={styles.actionSection}>
-                            <p className={styles.publishNotice}>
-                                Changes appear in the catalog right away.
-                            </p>
-                            <button
-                                type="submit"
-                                className={styles.styledButton}
-                                disabled={loading}
-                                aria-busy={loading}
-                            >
-                                {loading ? (
-                                    <span>{loadingLabel}</span>
-                                ) : (
-                                    <>
-                                        <FiCheck style={{ marginRight: "0.4rem" }} />
-                                        {submitLabel}
-                                    </>
+                            <div className={styles.actionButtons}>
+                                {onCancel && (
+                                    <button
+                                        type="button"
+                                        className={styles.cancelButton}
+                                        onClick={onCancel}
+                                        disabled={loading}
+                                    >
+                                        Cancel
+                                    </button>
                                 )}
-                            </button>
+                                <button
+                                    type="submit"
+                                    className={styles.styledButton}
+                                    disabled={loading}
+                                    aria-busy={loading}
+                                >
+                                    {loading ? (
+                                        <span>{loadingLabel}</span>
+                                    ) : (
+                                        <>
+                                            <FiCheck style={{ marginRight: "0.4rem" }} />
+                                            {submitLabel}
+                                        </>
+                                    )}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

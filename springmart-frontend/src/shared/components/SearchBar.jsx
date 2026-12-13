@@ -31,7 +31,7 @@ function SearchBar({ searchQuery = "", onSearch, onClear }) {
             <FiSearch className={styles.searchIcon} />
             <input
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search..."
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={handleKeyDown}

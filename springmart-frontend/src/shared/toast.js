@@ -1,6 +1,5 @@
 import React from "react";
-import { FaCheckCircle, FaInfoCircle, FaTimesCircle } from "react-icons/fa";
-import { FiX } from "react-icons/fi";
+import { FiAlertCircle, FiCheckCircle, FiInfo, FiX } from "react-icons/fi";
 import { toast } from "react-toastify";
 import styles from "../styles/components/Toast.module.scss";
 
@@ -8,11 +7,11 @@ function ToastContent({ type, message, closeToast }) {
     function getIcon() {
         switch (type) {
             case "success":
-                return <FaCheckCircle />;
+                return <FiCheckCircle />;
             case "error":
-                return <FaTimesCircle />;
+                return <FiAlertCircle />;
             default:
-                return <FaInfoCircle />;
+                return <FiInfo />;
         }
     }
 

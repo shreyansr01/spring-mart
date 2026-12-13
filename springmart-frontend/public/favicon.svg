@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-    <!-- Rounded white background for perfect visibility in dark and light browser theme tabs -->
-    <rect width="24" height="24" rx="6" fill="#ffffff" />
-    <!-- Symmetrical scaling of 0.75 to balance margins and icon visibility -->
-    <g transform="translate(3, 3) scale(0.75)" fill="none" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="20" r="1" fill="#1d1d1f" />
-        <circle cx="18" cy="20" r="1" fill="#1d1d1f" />
-        <path d="M3 3h2.5l2 11h12l2.5-8H6.5" />
+    <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#faf9f5" stroke="#eae7df" stroke-width="1" />
+    <g transform="translate(3, 3) scale(0.75)" fill="none" stroke="#1c1917" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5.25 8.75h13.5l-.85 9.8a2.25 2.25 0 0 1-2.24 2.05H8.34a2.25 2.25 0 0 1-2.24-2.05l-.85-9.8Z" />
+        <path d="M8.75 8.75V6.6a3.25 3.25 0 0 1 6.5 0v2.15" />
+        <path d="M9 13.75h6" />
     </g>
 </svg>

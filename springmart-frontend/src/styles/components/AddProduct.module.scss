@@ -19,6 +19,7 @@
 .pageTitle {
   font-size: 2rem;
   font-weight: 700;
+  line-height: 1.2;
   margin-top: 0;
   margin-bottom: 1.75rem;
   text-align: center;
@@ -34,6 +35,12 @@
     font-size: 1.5rem;
     margin-bottom: 1rem;
   }
+}
+
+.fetchingContainer {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 0;
 }
 
 .addProductContainer {
@@ -120,7 +127,7 @@
     display: block;
     font-weight: 600;
     color: $dark;
-    font-size: 0.8rem;
+    font-size: 0.8125rem;
     margin-bottom: 5px;
     letter-spacing: -0.01em;
   }
@@ -146,10 +153,14 @@
 
   .charCount {
     margin-top: 0;
-    font-size: 0.72rem;
-    color: $secondary-light;
+    font-size: 0.75rem;
+    color: $secondary;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
+
+    &.charCountError {
+      color: $error;
+    }
   }
 }
 
@@ -157,7 +168,7 @@
   display: block;
   font-weight: 600;
   color: $dark;
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   margin-bottom: 5px;
   letter-spacing: -0.01em;
 }
@@ -166,17 +177,33 @@
 .styledInput,
 .styledTextarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 0.6rem 0.8rem;
   border: 1px solid $border-warm;
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-family: inherit;
   background: $canvas;
   color: $dark;
   transition: all 0.15s cubic-bezier(0.25, 1, 0.5, 1);
 
-  @include respond-to(sm) {
+  &[type="number"] {
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  @include respond-to(md) {
     font-size: 16px;
+  }
+
+  @include respond-to(sm) {
+    min-height: 44px;
   }
 
   &::placeholder {
@@ -192,7 +219,7 @@
     outline: none;
     border-color: $dark;
     background: $surface;
-    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    box-shadow: 0 0 0 3px rgba($primary, 0.08);
   }
 
   &.invalid {
@@ -231,6 +258,11 @@
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   border: 0;
+
+  &:focus-visible + .uploadDropzone {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
 }
 
 .uploadDropzone {
@@ -241,7 +273,7 @@
   gap: 0;
   min-height: 152px;
   padding: 1.4rem 1rem;
-  border: 1.5px dashed $border-warm;
+  border: 1.5px dashed rgba($primary, 0.14);
   border-radius: 12px;
   background: $canvas;
   cursor: pointer;
@@ -256,9 +288,19 @@
     padding: 1.15rem 0.75rem;
   }
 
-  &:hover {
+  &:hover,
+  &.dragging {
     border-color: $dark;
     background: $surface;
+  }
+
+  &.dragging {
+    box-shadow: 0 0 0 3px rgba($primary, 0.08);
+  }
+
+  &.hasPreview {
+    padding: 0.75rem 1rem;
+    gap: 0.35rem;
   }
 
   &.invalid {
@@ -286,12 +328,12 @@
 }
 
 .uploadDropzone:hover .uploadIconBadge {
-  background: rgba(24, 24, 27, 0.08);
+  background: rgba($primary, 0.08);
   transform: translateY(-2px);
 }
 
 .uploadTitle {
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 600;
   color: $dark;
   letter-spacing: -0.01em;
@@ -300,42 +342,23 @@
 }
 
 .uploadSpecs {
-  font-size: 0.74rem;
-  color: $secondary-light;
+  font-size: 0.75rem;
+  color: $secondary;
   font-weight: 400;
   display: block;
 }
 
-.previewContainer {
-  margin-top: 0.75rem;
-}
-
-.previewLabel {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: $secondary;
-  margin-bottom: 4px;
-}
-
-.imagePreviewBox {
-  background: #ffffff;
-  border: 1px solid $border-warm;
-  border-radius: 8px;
-  padding: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-height: 140px;
-  overflow: hidden;
-}
-
 .previewImg {
-  max-height: 125px;
+  max-height: 102px;
   max-width: 100%;
   object-fit: contain;
   mix-blend-mode: multiply;
+}
+
+.previewHint {
+  font-size: 0.75rem;
+  color: $secondary;
+  font-weight: 500;
 }
 
 /* Availability Toggle Card */
@@ -356,6 +379,10 @@
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
+  @include respond-to(sm) {
+    min-height: 44px;
+  }
+
   &:hover {
     border-color: rgba(0, 0, 0, 0.22);
     background: $surface;
@@ -364,12 +391,12 @@
   &:focus-visible {
     outline: none;
     border-color: $dark;
-    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    box-shadow: 0 0 0 3px rgba($primary, 0.08);
   }
 }
 
 .statusText {
-  font-size: 0.84rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: $dark;
   letter-spacing: -0.01em;
@@ -380,7 +407,7 @@
   width: 36px;
   height: 20px;
   border-radius: 999px;
-  background: #e4e4e7;
+  background: $light-gray;
   position: relative;
   transition: background 0.25s cubic-bezier(0.25, 1, 0.5, 1);
   flex-shrink: 0;
@@ -390,7 +417,7 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #ffffff;
+  background: $surface;
   position: absolute;
   top: 2px;
   left: 2px;
@@ -410,21 +437,9 @@
 .validationMessage {
   display: block;
   margin-top: 4px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: $error;
   font-weight: 500;
-}
-
-.charCount {
-  display: block;
-  margin-top: 4px;
-  font-size: 0.72rem;
-  color: $secondary;
-  text-align: right;
-
-  &.charCountError {
-    color: $error;
-  }
 }
 
 /* Submit action & notice */
@@ -438,13 +453,47 @@
   }
 }
 
-.publishNotice {
-  font-size: 0.76rem;
-  color: $secondary-light;
-  text-align: center;
-  margin: 0 0 0.45rem 0;
-  line-height: 1.3;
-  letter-spacing: -0.005em;
+.actionButtons {
+  display: flex;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  background: transparent;
+  color: $dark;
+  border: 1px solid $border-warm;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition-fast;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover:not(:disabled) {
+    background: rgba($primary, 0.03);
+    border-color: rgba($primary, 0.2);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
 }
 
 .styledButton {
@@ -452,6 +501,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
+  flex: 1;
   width: 100%;
   min-height: 44px;
   padding: 0 1.25rem;
@@ -459,7 +509,7 @@
   color: $white;
   border: none;
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
   transition: $transition-fast;
@@ -487,6 +537,11 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
 }
 
 /* Custom dropdown selector */
@@ -500,7 +555,7 @@
   padding: 0.6rem 0.8rem;
   border: 1px solid $border-warm;
   border-radius: 8px;
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-family: inherit;
   background: $canvas;
   color: $dark;
@@ -514,7 +569,12 @@
   -webkit-tap-highlight-color: transparent;
 
   @include respond-to(sm) {
+    min-height: 44px;
     font-size: 16px;
+  }
+
+  &.placeholder {
+    color: $secondary-light;
   }
 
   &:hover {
@@ -526,7 +586,7 @@
     outline: none;
     border-color: $dark;
     background: $surface;
-    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
+    box-shadow: 0 0 0 3px rgba($primary, 0.08);
   }
 
   &.invalid {
@@ -571,7 +631,7 @@
 
 .customSelectOption {
   padding: 0.5rem 0.85rem;
-  font-size: 0.84rem;
+  font-size: 0.875rem;
   color: $dark;
   cursor: pointer;
   transition: all 0.1s ease;
@@ -580,10 +640,14 @@
 
   @include respond-to(sm) {
     padding: 0.65rem 0.85rem;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
     font-size: 0.9rem;
   }
 
-  &:hover {
+  &:hover,
+  &.highlighted {
     background: rgba(0, 0, 0, 0.04);
   }
 

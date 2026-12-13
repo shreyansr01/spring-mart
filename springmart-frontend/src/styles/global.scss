@@ -1,5 +1,4 @@
 @use 'index' as *;
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
 * {
   margin: 0;
@@ -9,7 +8,7 @@
 
 html,
 body {
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
   color: $dark;
   background-color: $canvas; /* Rich warm gallery canvas */
@@ -35,216 +34,10 @@ body {
   max-width: $container-width;
   margin: 0 auto;
   padding: 0 1.5rem;
-  overflow: hidden;
+  overflow-x: clip;
 
   @include respond-to(sm) {
     padding: 0 1rem;
-  }
-}
-
-/* Section Wrapper */
-.section {
-  padding: $spacing-xl 0;
-}
-
-/* Button Styles - Understated and modern */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 1.25rem;
-  border-radius: 8px; /* Smooth squirclish rounded corners */
-  font-size: 0.85rem;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition: $transition-fast;
-  border: 1px solid transparent;
-  gap: 6px;
-  line-height: 1.2;
-
-  &-icon {
-    font-size: 1em;
-    transition: transform 0.2s ease;
-  }
-
-  &:hover .btn-icon {
-    transform: translateX(2px);
-  }
-
-  &:active {
-    transform: scale(0.98);
-  }
-
-  &-primary {
-    background: $primary;
-    color: $white;
-
-    &:hover {
-      background: $primary-dark;
-    }
-  }
-
-  &-outline {
-    background-color: transparent;
-    border: 1px solid $border-warm;
-    color: $dark;
-
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.03);
-      border-color: $dark;
-    }
-  }
-
-  &-light {
-    background-color: $lighter-gray;
-    color: $dark;
-
-    &:hover {
-      background-color: #eae8e1;
-    }
-  }
-
-  &-outline-light {
-    background-color: transparent;
-    border: 1px solid rgba($white, 0.4);
-    color: $white;
-
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-color: $white;
-    }
-  }
-
-  &-success {
-    background: $success;
-    color: $white;
-
-    &:hover {
-      background: #15803d;
-    }
-  }
-
-  &-danger {
-    background: $error;
-    color: $white;
-
-    &:hover {
-      background: #b91c1c;
-    }
-  }
-}
-
-/* Section Headers */
-.section-header {
-  margin-bottom: $spacing-xl;
-  
-  h2 {
-    font-size: 2.25rem;
-    font-weight: 600;
-    margin-bottom: $spacing-3xs;
-    color: $dark;
-    letter-spacing: -0.025em;
-    line-height: 1.2;
-  }
-
-  p {
-    font-size: 1.05rem;
-    color: $dark-gray;
-    line-height: 1.5;
-    font-weight: 400;
-    margin-top: 0;
-  }
-
-  &.centered {
-    text-align: center;
-  }
-
-  &.with-action {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: $spacing-md;
-  }
-}
-
-/* Card Component - Squircled with warm light borders */
-.card {
-  @include card-base;
-  padding: $spacing-lg;
-  background: $surface;
-  border-radius: 14px;
-  transition: $transition;
-  border: 1px solid $border-warm;
-  box-shadow: $shadow-sm;
-
-  &:hover {
-    box-shadow: $shadow;
-  }
-}
-
-/* Form Elements - Incredibly clean and minimalist */
-.form-group {
-  margin-bottom: $spacing-md;
-
-  label {
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 500;
-    color: $dark;
-    font-size: 0.85rem;
-  }
-
-  .form-control {
-    width: 100%;
-    padding: 0.65rem 0.85rem;
-    border: 1px solid $border-warm;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    background: $surface;
-    transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-    font-family: inherit;
-    font-weight: 400;
-    color: $dark;
-
-    &::placeholder {
-      color: $secondary-light;
-    }
-
-    &:hover {
-      border-color: rgba(0, 0, 0, 0.2);
-    }
-
-    &:focus {
-      outline: none;
-      border-color: $dark;
-      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.08);
-    }
-
-    &.is-invalid {
-      border-color: $error;
-
-      &:focus {
-        box-shadow: 0 0 0 3px rgba($error, 0.1);
-      }
-    }
-  }
-
-  .help-text {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.75rem;
-    color: $secondary;
-  }
-
-  .invalid-feedback {
-    display: block;
-    margin-top: 4px;
-    font-size: 0.75rem;
-    color: $error;
-    font-weight: 500;
-    padding-left: 0.25rem;
   }
 }
 
@@ -266,41 +59,3 @@ body {
     background: rgba(0, 0, 0, 0.3);
   }
 }
-
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Utility Classes */
-.text-center { text-align: center; }
-.text-primary { color: $primary; }
-.text-secondary { color: $secondary; }
-.text-success { color: $success; }
-.text-warning { color: $warning; }
-.text-error { color: $error; }
-.text-muted { color: $secondary-light; }
-.bg-light { background-color: $lighter-gray; }
-.bg-white { background-color: $white; }
-.rounded { border-radius: 8px; }
-.shadow-sm { box-shadow: $shadow-sm; }
-.shadow-md { box-shadow: $shadow-md; }
-.d-flex { display: flex; }
-.justify-content-between { justify-content: space-between; }
-.align-items-center { align-items: center; }
-.gap-sm { gap: $spacing-sm; }
-.gap-md { gap: $spacing-md; }
-.gap-lg { gap: $spacing-lg; }
-.mt-sm { margin-top: $spacing-sm; }
-.mt-md { margin-top: $spacing-md; }
-.mt-lg { margin-top: $spacing-lg; }
-.mb-sm { margin-bottom: $spacing-sm; }
-.mb-md { margin-bottom: $spacing-md; }
-.mb-lg { margin-bottom: $spacing-lg; }

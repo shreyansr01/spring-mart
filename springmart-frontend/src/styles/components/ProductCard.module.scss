@@ -2,7 +2,6 @@
 @use '../index' as *;
 
 .productCard {
-  @include card-base;
   overflow: hidden;
   transition: $transition-fast;
   display: flex;
@@ -13,23 +12,35 @@
   border: 1px solid $border-warm;
   border-radius: 12px;
   box-shadow: $shadow-sm;
+  cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
-  &:hover,
-  &.touchHover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 0, 0, 0.14);
-    box-shadow: $shadow-md;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0, 0, 0, 0.14);
+      box-shadow: $shadow-md;
 
-    .productImage {
-      transform: scale(1.03);
-    }
+      .productImage {
+        transform: scale(1.03);
+      }
 
-    .floatingActions {
-      opacity: 1;
-      transform: translateY(0);
+      .floatingActions {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  &:focus-within .floatingActions {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
@@ -38,7 +49,7 @@
   width: 100%;
   height: 210px;
   overflow: hidden;
-  background: $surface;
+  background: $surface-warm;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,9 +104,9 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
   font-size: 0.85rem;
 
-  @include respond-to(sm) {
-    width: 34px;
-    height: 34px;
+  @include respond-to(md) {
+    width: 36px;
+    height: 36px;
     font-size: 0.9rem;
   }
 
@@ -105,6 +116,11 @@
 
   &:active {
     transform: scale(0.95);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 }
 
@@ -134,7 +150,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: $secondary;
@@ -151,13 +168,13 @@
 
 .separator {
   color: $secondary-light;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   user-select: none;
 }
 
 /* Title */
 .productTitle {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   color: $dark;
   line-height: 1.35;
@@ -173,30 +190,39 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
   margin-top: auto;
   padding-top: 0.5rem;
 }
 
 .price {
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
   font-weight: 700;
   color: $dark;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.015em;
+  min-width: 0;
 }
 
 .stockBadge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
   font-weight: 500;
   color: $secondary;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .stockDot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  min-height: 6px;
+  flex-shrink: 0;
   border-radius: 50%;
   display: inline-block;
 }
@@ -205,6 +231,14 @@
   background-color: $success;
 }
 
-.outOfStock .stockDot {
-  background-color: $error;
+.outOfStockCard .productImage {
+  opacity: 0.72;
+}
+
+.outOfStock {
+  color: $error;
+
+  .stockDot {
+    background-color: $error;
+  }
 }

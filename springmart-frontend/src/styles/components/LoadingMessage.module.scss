@@ -88,50 +88,18 @@
   font-weight: 600;
   color: $dark;
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   letter-spacing: -0.01em;
 }
 
 .timeInfo {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: $secondary;
   margin: 0;
   line-height: 1.4;
 
   @include respond-to(sm) {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1.35;
-  }
-}
-
-.dismissButton {
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  transition: $transition-fast;
-  color: $secondary;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  flex-shrink: 0;
-
-  @include respond-to(sm) {
-    width: 28px;
-    height: 28px;
-  }
-
-  &:hover {
-    background: rgba(0, 0, 0, 0.04);
-    color: $dark;
-  }
-
-  svg {
-    width: 13px;
-    height: 13px;
   }
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { EmptyState } from "../../../shared/components/UIStates";
 
 function CatalogEmptyState({
@@ -9,6 +10,7 @@ function CatalogEmptyState({
     onClearSearch,
     fullWidth = false,
 }) {
+    const navigate = useNavigate();
     const trimmedQuery = searchQuery.trim();
 
     if (trimmedQuery) {
@@ -16,15 +18,15 @@ function CatalogEmptyState({
             return (
                 <EmptyState
                     fullWidth={fullWidth}
-                    title={`No results for "${trimmedQuery}" in ${selectedCategory}`}
-                    description={`Found ${totalProductsCount} match${totalProductsCount === 1 ? "" : "es"} in other categories.`}
+                    title={`No "${trimmedQuery}" in ${selectedCategory}`}
+                    description={`${totalProductsCount} ${totalProductsCount === 1 ? "match" : "matches"} in other categories.`}
                     action={{
-                        label: `View all categories (${totalProductsCount})`,
+                        label: `All categories (${totalProductsCount})`,
                         onClick: onSelectAllCategories,
                     }}
                     secondaryAction={
                         onClearSearch
-                            ? { label: "Clear search", onClick: onClearSearch }
+                            ? { label: "Clear", onClick: onClearSearch }
                             : undefined
                     }
                 />
@@ -34,11 +36,11 @@ function CatalogEmptyState({
         return (
             <EmptyState
                 fullWidth={fullWidth}
-                title="No products found"
-                description={`Nothing matched "${trimmedQuery}". Try another search term.`}
+                title={`No matches for "${trimmedQuery}"`}
+                description="Try another keyword."
                 action={
                     onClearSearch
-                        ? { label: "Clear search", onClick: onClearSearch }
+                        ? { label: "Clear", onClick: onClearSearch }
                         : undefined
                 }
             />
@@ -48,12 +50,12 @@ function CatalogEmptyState({
     return (
         <EmptyState
             fullWidth={fullWidth}
-            title={`No products in ${selectedCategory}`}
-            description="Nothing has been added to this category yet."
+            title={selectedCategory === "All" ? "Catalog is empty" : `No ${selectedCategory} yet`}
+            description={selectedCategory === "All" ? "Add a product to get started." : undefined}
             action={
                 selectedCategory !== "All"
-                    ? { label: "Show all categories", onClick: onSelectAllCategories }
-                    : undefined
+                    ? { label: "Show all", onClick: onSelectAllCategories }
+                    : { label: "Add Product", onClick: () => navigate("/add") }
             }
         />
     );

@@ -31,19 +31,24 @@
 }
 
 .title {
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
+  line-height: 1.2;
   color: $dark;
   margin: $spacing-sm 0;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
+
+  @include respond-to(md) {
+    font-size: 1.65rem;
+  }
 
   @include respond-to(sm) {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
   }
 }
 
 .message {
-  font-size: 0.92rem;
+  font-size: 0.875rem;
   color: $secondary;
   margin: 0 0 $spacing-lg;
   line-height: 1.5;
@@ -59,7 +64,7 @@
   text-decoration: none;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   transition: $transition-fast;
   box-shadow: $shadow-sm;
 
@@ -69,6 +74,11 @@
 
   &:active {
     transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
   }
 
   svg {

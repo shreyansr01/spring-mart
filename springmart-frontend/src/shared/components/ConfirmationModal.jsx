@@ -11,14 +11,20 @@ function ConfirmationModal({
     message,
     confirmText = "Confirm",
     cancelText = "Cancel",
+    loadingText = "Working...",
     type = "danger",
     loading = false,
 }) {
     useEffect(() => {
-        document.body.style.overflow = isOpen ? "hidden" : "auto";
+        if (!isOpen) {
+            return undefined;
+        }
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
 
         return () => {
-            document.body.style.overflow = "auto";
+            document.body.style.overflow = previousOverflow;
         };
     }, [isOpen]);
 
@@ -87,7 +93,7 @@ function ConfirmationModal({
                         onClick={onConfirm}
                         disabled={loading}
                     >
-                        {loading ? "Please wait..." : confirmText}
+                        {loading ? loadingText : confirmText}
                     </button>
                 </div>
             </div>

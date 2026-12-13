@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FiX } from "react-icons/fi";
 import LoadingMessage from "../../../shared/components/LoadingMessage";
+import SearchStatusBar from "../../../shared/components/SearchStatusBar";
 import { ErrorState } from "../../../shared/components/UIStates";
 import styles from "../../../styles/components/ProductList.module.scss";
 import { getProductsPage, searchProducts } from "../api";
@@ -63,7 +63,9 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
                     loadProducts(pageToLoad, replace, retryCount + 1);
                 }, 8000);
             } else {
-                const errorMessage = requestError?.message || "Could not load products. Please try again.";
+                const errorMessage = requestError?.status && requestError.status < 500
+                    ? requestError.message
+                    : "The server may still be waking up, or your connection dropped.";
                 setError(errorMessage);
                 if (replace) {
                     setProducts([]);
@@ -89,7 +91,7 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
         loadProducts(0, true);
     }, [loadProducts]);
 
-    const pageTitle = normalizedSearchQuery ? `Results for "${normalizedSearchQuery}"` : "All Products";
+    const pageTitle = normalizedSearchQuery ? "Search" : "All Products";
 
     if (loading && page === 0) {
         return (
@@ -97,8 +99,8 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
                 <h1 className={styles.pageTitle}>{pageTitle}</h1>
                 <div className={styles.loadingContainer}>
                     <LoadingMessage
-                        message={normalizedSearchQuery ? `Searching for "${normalizedSearchQuery}"...` : "Connecting to server..."}
-                        subtitle={normalizedSearchQuery ? "Looking for matching products..." : "The free server sleeps when idle. Please allow 1–2 minutes—it loads automatically."}
+                        message={normalizedSearchQuery ? `Searching "${normalizedSearchQuery}"...` : "Starting the server..."}
+                        subtitle={normalizedSearchQuery ? "" : "It pauses when unused, so the first load can take a minute. Products will appear automatically."}
                     />
                 </div>
                 <div className={styles.productGrid}>
@@ -115,7 +117,7 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
             <div className={styles.productListContainer}>
                 <h1 className={styles.pageTitle}>{pageTitle}</h1>
                 <ErrorState
-                    title="Could not load products"
+                    title="Couldn’t load the catalog"
                     description={error}
                     onRetry={handleReload}
                 />
@@ -125,22 +127,17 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
 
     return (
         <div className={styles.productListContainer}>
-            {normalizedSearchQuery ? (
-                <div className={styles.headerContainer}>
-                    <h1 className={styles.pageTitle}>{pageTitle}</h1>
-                    {onClearSearch && filteredProducts.length > 0 && (
-                        <button
-                            type="button"
-                            className={styles.clearSearchBtn}
-                            onClick={onClearSearch}
-                            title="Clear search"
-                        >
-                            Clear search <FiX />
-                        </button>
-                    )}
-                </div>
-            ) : (
-                <h1 className={styles.pageTitle}>{pageTitle}</h1>
+            <h1 className={styles.pageTitle}>{pageTitle}</h1>
+
+            {normalizedSearchQuery && filteredProducts.length > 0 && (
+                <SearchStatusBar
+                    searchQuery={normalizedSearchQuery}
+                    selectedCategory={selectedCategory}
+                    filteredCount={filteredProducts.length}
+                    totalCount={products.length}
+                    onResetCategory={() => setSelectedCategory("All")}
+                    onClearSearch={onClearSearch}
+                />
             )}
 
             <CategoryFilters
@@ -160,11 +157,6 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
                 />
             ) : (
                 <>
-                    {loading && page > 0 && (
-                        <div className={styles.loadingContainer}>
-                            <LoadingMessage message="Loading more products..." />
-                        </div>
-                    )}
                     <div className={styles.productGrid}>
                         {filteredProducts.map((product) => (
                             <ProductCard
@@ -175,18 +167,16 @@ function ProductList({ searchQuery = "", onClearSearch, imageVersion, refreshTri
                             />
                         ))}
                     </div>
-                    {!normalizedSearchQuery && selectedCategory === "All" && hasMore && !loading && (
+                    {!normalizedSearchQuery && hasMore && (
                         <div className={styles.loadMoreContainer}>
-                            <button onClick={() => setPage((currentPage) => currentPage + 1)} className={styles.loadMoreButton}>
-                                Load more
+                            <button
+                                type="button"
+                                onClick={() => setPage((currentPage) => currentPage + 1)}
+                                className={styles.loadMoreButton}
+                                disabled={loading}
+                            >
+                                {loading ? "Loading..." : "Load more"}
                             </button>
-                        </div>
-                    )}
-                    {loading && page > 0 && (
-                        <div className={styles.productGrid}>
-                            {Array.from({ length: 6 }).map((_, index) => (
-                                <SkeletonCard key={index} />
-                            ))}
                         </div>
                     )}
                 </>

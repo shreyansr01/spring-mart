@@ -55,22 +55,19 @@ export function useProductForm() {
         });
     }
 
-    function handleImageChange(event) {
-        const file = event.target.files?.[0];
-        const inputElement = event.target;
-
+    function processImageFile(file, inputElement = null) {
         if (!file) {
             return;
         }
 
         if (file.size > MAX_IMAGE_BYTES) {
-            showErrorToast("Image must be under 5MB.");
+            showErrorToast("Image must be under 5 MB.");
             clearSelectedImage(inputElement);
             return;
         }
 
         if (!file.type.startsWith("image/")) {
-            showErrorToast("Please upload an image (JPG, PNG, WebP).");
+            showErrorToast("Upload a JPG, PNG, or WebP image.");
             clearSelectedImage(inputElement);
             return;
         }
@@ -80,10 +77,10 @@ export function useProductForm() {
 
         img.onload = () => {
             if (img.width > MAX_IMAGE_WIDTH || img.height > MAX_IMAGE_HEIGHT) {
-                showErrorToast("Image must be 1920x1080 or smaller.");
+                showErrorToast("Keep images within 1920×1080 px.");
                 setErrors((currentErrors) => ({
                     ...currentErrors,
-                    image: "Image must be 1920x1080 or smaller.",
+                    image: "Keep images within 1920×1080 px.",
                 }));
                 clearSelectedImage(inputElement);
                 URL.revokeObjectURL(objectUrl);
@@ -102,12 +99,20 @@ export function useProductForm() {
         };
 
         img.onerror = () => {
-            showErrorToast("Could not read image. Please try another.");
+            showErrorToast("Couldn’t read that image. Try another file.");
             clearSelectedImage(inputElement);
             URL.revokeObjectURL(objectUrl);
         };
 
         img.src = objectUrl;
+    }
+
+    function handleImageChange(event) {
+        processImageFile(event.target.files?.[0], event.target);
+    }
+
+    function handleImageDrop(file) {
+        processImageFile(file);
     }
 
     function resetForm() {
@@ -139,6 +144,7 @@ export function useProductForm() {
         setLoading,
         handleChange,
         handleImageChange,
+        handleImageDrop,
         resetForm,
         scheduleRedirect,
     };

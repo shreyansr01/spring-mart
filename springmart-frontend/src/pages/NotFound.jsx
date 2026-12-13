@@ -11,10 +11,10 @@ function NotFound() {
                 <span className={styles.errorCode}>404</span>
                 <h1 className={styles.title}>Page not found</h1>
                 <p className={styles.message}>
-                    This page doesn't exist or was moved.
+                    Nothing at this URL.
                 </p>
                 <Link to="/" className={styles.homeButton}>
-                    <FiArrowLeft /> Back to home
+                    <FiArrowLeft /> Go home
                 </Link>
             </div>
         </div>

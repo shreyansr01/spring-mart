@@ -8,11 +8,9 @@ function SkeletonCard() {
       <div className={styles.skeletonDetails}>
         <div className={styles.skeletonBrand} />
         <div className={styles.skeletonTitle} />
-        <div className={styles.skeletonPrice} />
-        <div className={styles.skeletonStock} />
-        <div className={styles.skeletonActions}>
-          <div className={styles.skeletonButton} />
-          <div className={styles.skeletonButton} />
+        <div className={styles.skeletonFooter}>
+          <div className={styles.skeletonPrice} />
+          <div className={styles.skeletonStock} />
         </div>
       </div>
     </div>
