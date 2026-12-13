@@ -6,17 +6,15 @@
 
 ---
 
-### Screenshots
+## Preview
 
-| Home | Products | Add Product |
-| :---: | :---: | :---: |
-| ![Home Page](public/home_page.png) | ![Product Catalog](public/product_page.png) | ![Add Product](public/add_page.png) |
+![SpringMart](public/home_page.png)
 
 ---
 
 ## Features
 
-- **Product Management**: Add, edit, and delete products with client/server validation and image preservation.
+- **Product Management**: Inspect details, add, edit, and delete products with client/server validation, drag-and-drop image uploads, and image preservation.
 - **Multi-Field Search**: Case-insensitive search across name, description, category, and brand.
 - **On-Demand Image Streaming**: Stores images in H2 and streams bytes only from `/api/products/image/{id}` with cache headers, keeping list and search payloads lightweight.
 - **Pagination & Filtering**: Server-side pagination (`page`, `size`) and client-side category filtering.
